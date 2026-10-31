@@ -23,10 +23,12 @@ namespace Hairdressers
         private int selectedServiceId = -1;
         private int selectedMasterId = -1;
         private int serviceDuration = 0;
+        private bool isAdminMode;
 
-        public CreateAppointmentForm(int clientId)
+        public CreateAppointmentForm(int clientId, bool isAdmin = false)
         {
             this.clientId = clientId;
+            this.isAdminMode = isAdmin;
             InitializeCustomComponents();
             LoadServices();
         }

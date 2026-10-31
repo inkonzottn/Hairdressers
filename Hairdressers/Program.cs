@@ -16,7 +16,8 @@ namespace Hairdressers
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new ClientMainForm());
+            //Application.Run(new ClientMainForm(1, "Абрам"));
+            Application.Run(new AdminMainForm());
         }
     }
 }

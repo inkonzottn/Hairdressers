@@ -232,7 +232,7 @@ namespace Hairdressers
             switch (role)
             {
                 case "Client":
-                    targetForm = new ClientMainForm();
+                    targetForm = new ClientMainForm(id, name);
                     break;
                 case "Master":
                     targetForm = new MasterMainForm(id, name);

@@ -72,9 +72,6 @@
     <Compile Include="ClientMainForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="ClientMainForm.Designer.cs">
-      <DependentUpon>ClientMainForm.cs</DependentUpon>
-    </Compile>
     <Compile Include="CreateAppointmentForm.cs">
       <SubType>Form</SubType>
     </Compile>
