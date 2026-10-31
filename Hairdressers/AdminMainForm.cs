@@ -14,6 +14,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using static System.Net.Mime.MediaTypeNames;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
+using System.Drawing;
 //using MaterialSkin;
 //using MaterialSkin.Controls;
 
@@ -26,14 +27,28 @@ namespace Hairdressers
         public AdminMainForm()
         {
             InitializeComponent();
+            this.Text = "Перукарня";
             MaterialSkinManager materialSkinManager = MaterialSkinManager.Instance;
             materialSkinManager.AddFormToManage(this);
             materialSkinManager.Theme = MaterialSkinManager.Themes.LIGHT;
             materialSkinManager.ColorScheme = new ColorScheme(
-                Primary.Blue600, Primary.Blue700,
-                Primary.Blue200, Accent.LightBlue200,
+                Primary.Indigo500, Primary.Indigo700,
+                Primary.Indigo100, Accent.Indigo200,
                 TextShade.WHITE
             );
+
+
+            tabSelector.Dock = DockStyle.None;
+            tabSelector.Location = new Point(0, 64);
+            tabSelector.Size = new Size(this.ClientSize.Width, 48);
+            tabSelector.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+
+            tcAdmin.Dock = DockStyle.None;
+            tcAdmin.Location = new Point(0, 112);
+            tcAdmin.Size = new Size(this.ClientSize.Width, this.ClientSize.Height - 112);
+            tcAdmin.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+
+            tabSelector.BringToFront();
         }
 
         private void tcAdmin_SelectedIndexChanged(object sender, EventArgs e)

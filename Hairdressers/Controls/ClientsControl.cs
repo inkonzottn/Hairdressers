@@ -92,7 +92,7 @@ namespace Hairdressers
             // Кнопки
             btnAddClient = CreateFluentButton("Додати", accent, Color.White);
             btnAddClient.Click += btnAddClient_Click;
-            btnAddClient.Margin = new Padding(0, 14, 0, 10);
+            btnAddClient.Margin = new Padding(0, 10, 0, 10);
             btnAddClient.Dock = DockStyle.Top;
             stack.Controls.Add(btnAddClient);
 
@@ -196,20 +196,21 @@ namespace Hairdressers
             {
                 Text = label,
                 AutoSize = true,
+                Height = 36,
                 Font = new Font("Segoe UI", 9.5f),
                 ForeColor = Color.FromArgb(110, 114, 130),
                 Margin = new Padding(2, 0, 0, 6)
             });
 
             input = WrapInput(control);
-            input.Parent.Margin = new Padding(0, 0, 0, 18);
+            input.Parent.Margin = new Padding(0, 0, 0, 10);
             stack.Controls.Add(input.Parent);
         }
 
         // Обгортає TextBox у заокруглену панель, що розтягується по ширині
         private T WrapInput<T>(T input) where T : TextBoxBase
         {
-            Panel wrap = new Panel { Dock = DockStyle.Top, Height = 44, BackColor = fieldBg, Padding = new Padding(14, 0, 14, 0) };
+            Panel wrap = new Panel { Dock = DockStyle.Top, Height = 36, BackColor = fieldBg, Padding = new Padding(14, 0, 14, 0) };
             Round(wrap, 10);
 
             input.BorderStyle = BorderStyle.None;
@@ -236,7 +237,7 @@ namespace Hairdressers
             Button btn = new Button
             {
                 Text = text,
-                Height = 44,
+                Height = 36,
                 BackColor = Color.White,
                 ForeColor = fgColor,
                 FlatStyle = FlatStyle.Flat,

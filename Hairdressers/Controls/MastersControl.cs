@@ -242,7 +242,7 @@ namespace Hairdressers
         {
             stack.Controls.Add(MakeLabel(label, new Padding(2, 0, 0, 6)));
             Panel wrap = WrapInput(control);
-            wrap.Margin = new Padding(0, 0, 0, 18);
+            wrap.Margin = new Padding(0, 0, 0, 10);
             stack.Controls.Add(wrap);
         }
 
