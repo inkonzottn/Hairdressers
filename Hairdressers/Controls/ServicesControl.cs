@@ -191,10 +191,11 @@ namespace Hairdressers
             btn.FlatAppearance.MouseDownBackColor = Color.White;
 
             Color fill = bgColor;
-            btn.MouseEnter += (s, e) => { fill = ControlPaint.Dark(bgColor, 0.04f); btn.Invalidate(); };
+            btn.MouseEnter += (s, e) => { fill = Shade(bgColor, 0.05f); btn.Invalidate(); };
             btn.MouseLeave += (s, e) => { fill = bgColor; btn.Invalidate(); };
-            btn.MouseDown += (s, e) => { fill = ControlPaint.Dark(bgColor, 0.08f); btn.Invalidate(); };
-            btn.MouseUp += (s, e) => { fill = ControlPaint.Dark(bgColor, 0.04f); btn.Invalidate(); };
+            btn.MouseDown += (s, e) => { fill = Shade(bgColor, 0.10f); btn.Invalidate(); };
+            btn.MouseUp += (s, e) => { fill = Shade(bgColor, 0.05f); btn.Invalidate(); };
+
 
             btn.Paint += (s, e) =>
             {
@@ -241,6 +242,11 @@ namespace Hairdressers
             };
             apply();
             c.SizeChanged += (s, e) => apply();
+        }
+
+        private static Color Shade(Color c, float amount)
+        {
+            return Color.FromArgb(c.A, (int)(c.R * (1 - amount)), (int)(c.G * (1 - amount)), (int)(c.B * (1 - amount)));
         }
 
         // ==================== БІЗНЕС-ЛОГІКА ====================
