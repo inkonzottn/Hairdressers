@@ -32,7 +32,7 @@ namespace Hairdressers
             materialSkinManager.AddFormToManage(this);
             materialSkinManager.Theme = MaterialSkinManager.Themes.LIGHT;
             materialSkinManager.ColorScheme = new ColorScheme(
-                Primary.Indigo500, Primary.Indigo700,
+                Primary.Indigo500, Primary.Indigo500,
                 Primary.Indigo100, Accent.Indigo200,
                 TextShade.WHITE
             );

@@ -4,10 +4,13 @@ using System.Data;
 using System.Data.SqlClient;
 using System.Drawing;
 using System.Windows.Forms;
+using MaterialSkin;
+using MaterialSkin.Controls;
+using System.Drawing.Drawing2D;
 
 namespace Hairdressers
 {
-    public class CreateAppointmentForm : Form
+    public class CreateAppointmentForm : MaterialForm
     {
         private string connectionString = @"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\chorobish\source\repos\izvp\Hairdressers\Hairdressers\HairdressersDB.mdf;Integrated Security=True";
         private int clientId;
@@ -30,62 +33,194 @@ namespace Hairdressers
             this.clientId = clientId;
             this.isAdminMode = isAdmin;
             InitializeCustomComponents();
+            MaterialSkinManager.Instance.AddFormToManage(this);
             LoadServices();
         }
 
+        private readonly Color accent = Color.FromArgb(99, 102, 241);
+        private readonly Color fieldBg = Color.FromArgb(243, 244, 249);
+
         private void InitializeCustomComponents()
         {
-            this.Text = "Створення нового запису";
-            this.Size = new Size(500, 550);
+            this.Text = "Новий запис";
             this.StartPosition = FormStartPosition.CenterParent;
-            this.Font = new Font("Segoe UI", 9.5f);
-            this.FormBorderStyle = FormBorderStyle.FixedDialog;
-            this.MaximizeBox = false;
+            this.Size = new Size(460, 660);   // за потреби підправте висоту
+            this.KeyPreview = true;
+            this.KeyDown += (s, e) => { if (e.KeyCode == Keys.Escape) Close(); };
 
-            // 1. Вибір послуги
-            Label lblService = new Label { Text = "Оберіть послугу:", Location = new Point(20, 20), AutoSize = true };
-            cmbServices = new ComboBox { Location = new Point(20, 45), Width = 440, DropDownStyle = ComboBoxStyle.DropDownList };
+            float scale = this.DeviceDpi / 96f;
+            int headerH = (int)(64 * scale);
+
+            Panel root = new Panel { BackColor = Color.FromArgb(244, 245, 250), Padding = new Padding((int)(16 * scale)) };
+            Panel card = new Panel { Dock = DockStyle.Fill, BackColor = Color.White, Padding = new Padding(18, 14, 18, 14) };
+            Round(card, 18);
+            root.Controls.Add(card);
+
+            TableLayoutPanel stack = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, BackColor = Color.White };
+            stack.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+            card.Controls.Add(stack);
+
+            // Послуга
+            cmbServices = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, FlatStyle = FlatStyle.Flat };
             cmbServices.SelectedIndexChanged += CmbServices_SelectedIndexChanged;
+            stack.Controls.Add(MakeLabel("Послуга", new Padding(2, 0, 0, 6)));
+            Panel w1 = WrapInput(cmbServices);
+            w1.Margin = new Padding(0, 0, 0, 4);
+            stack.Controls.Add(w1);
 
-            lblServiceInfo = new Label { Text = "Ціна: 0 грн | Тривалість: 0 хв", Location = new Point(20, 75), AutoSize = true, Font = new Font("Segoe UI", 9.5f, FontStyle.Bold) };
+            lblServiceInfo = new Label
+            {
+                Text = "Ціна: 0 грн | Тривалість: 0 хв",
+                AutoSize = true,
+                Font = new Font("Segoe UI Semibold", 9.5f),
+                ForeColor = accent,
+                Margin = new Padding(2, 0, 0, 10)
+            };
+            stack.Controls.Add(lblServiceInfo);
 
-            // 2. Вибір дати
-            Label lblDate = new Label { Text = "Дата запису:", Location = new Point(20, 110), AutoSize = true };
-            dtpDate = new DateTimePicker { Location = new Point(20, 135), Width = 200, Format = DateTimePickerFormat.Short, MinDate = DateTime.Today };
+            // Дата
+            dtpDate = new DateTimePicker { Format = DateTimePickerFormat.Short, MinDate = DateTime.Today };
             dtpDate.ValueChanged += (s, e) => UpdateMastersAndSlots();
+            stack.Controls.Add(MakeLabel("Дата", new Padding(2, 0, 0, 6)));
+            Panel w2 = WrapInput(dtpDate);
+            w2.Margin = new Padding(0, 0, 0, 10);
+            stack.Controls.Add(w2);
 
-            // 3. Вибір майстра (Панель з радіобатонами)
-            Label lblMaster = new Label { Text = "Доступні майстри:", Location = new Point(20, 175), AutoSize = true };
-            pnlMasters = new FlowLayoutPanel
+            // Майстри
+            stack.Controls.Add(MakeLabel("Доступні майстри", new Padding(2, 0, 0, 6)));
+            pnlMasters = new FlowLayoutPanel { Dock = DockStyle.Fill, BackColor = fieldBg, AutoScroll = true, WrapContents = false, FlowDirection = FlowDirection.TopDown };
+            Panel mWrap = new Panel { Dock = DockStyle.Top, Height = 64, BackColor = fieldBg, Padding = new Padding(10, 6, 10, 6), Margin = new Padding(0, 0, 0, 10) };
+            Round(mWrap, 10);
+            mWrap.Controls.Add(pnlMasters);
+            stack.Controls.Add(mWrap);
+
+            // Час
+            stack.Controls.Add(MakeLabel("Вільні години (крок 10 хв, буфер 15 хв)", new Padding(2, 0, 0, 6)));
+            lstAvailableSlots = new ListBox
             {
-                Location = new Point(20, 200),
-                Size = new Size(440, 70),
-                BorderStyle = BorderStyle.FixedSingle,
-                AutoScroll = true
+                Dock = DockStyle.Fill,
+                BorderStyle = BorderStyle.None,
+                BackColor = fieldBg,
+                DrawMode = DrawMode.OwnerDrawFixed,
+                ItemHeight = 32,
+                Font = new Font("Segoe UI", 10.5f)
             };
-
-            // 4. Доступний час
-            Label lblTime = new Label { Text = "Вільні години (крок 10 хв + буфер 15 хв):", Location = new Point(20, 285), AutoSize = true };
-            lstAvailableSlots = new ListBox { Location = new Point(20, 310), Size = new Size(440, 120) };
-
-            // 5. Кнопка підтвердження
-            btnBook = new Button
+            lstAvailableSlots.DrawItem += (s, e) =>
             {
-                Text = "Підтвердити запис",
-                Location = new Point(20, 445),
-                Size = new Size(440, 40),
-                BackColor = Color.LightGreen,
-                FlatStyle = FlatStyle.Flat
+                if (e.Index < 0) return;
+                bool sel = (e.State & DrawItemState.Selected) != 0;
+                e.Graphics.FillRectangle(new SolidBrush(sel ? accent : fieldBg), e.Bounds);
+                TextRenderer.DrawText(e.Graphics, lstAvailableSlots.Items[e.Index].ToString(), lstAvailableSlots.Font,
+                    new Rectangle(e.Bounds.X + 8, e.Bounds.Y, e.Bounds.Width - 8, e.Bounds.Height),
+                    sel ? Color.White : Color.FromArgb(40, 42, 55), TextFormatFlags.VerticalCenter);
             };
+            Panel lWrap = new Panel { Dock = DockStyle.Top, Height = 140, BackColor = fieldBg, Padding = new Padding(8, 6, 8, 6), Margin = new Padding(0, 0, 0, 12) };
+            Round(lWrap, 10);
+            lWrap.Controls.Add(lstAvailableSlots);
+            stack.Controls.Add(lWrap);
+
+            // Кнопка
+            btnBook = CreateFluentButton("Підтвердити запис", accent, Color.White);
+            btnBook.Dock = DockStyle.Top;
+            btnBook.Margin = new Padding(0);
             btnBook.Click += BtnBook_Click;
+            stack.Controls.Add(btnBook);
 
-            this.Controls.AddRange(new Control[] {
-                lblService, cmbServices, lblServiceInfo,
-                lblDate, dtpDate,
-                lblMaster, pnlMasters,
-                lblTime, lstAvailableSlots,
-                btnBook
-            });
+            root.SetBounds(0, headerH, this.ClientSize.Width, this.ClientSize.Height - headerH);
+            this.Controls.Add(root);
+            this.SizeChanged += (s, e) => root.SetBounds(0, headerH, this.ClientSize.Width, this.ClientSize.Height - headerH);
+        }
+
+        private Label MakeLabel(string text, Padding margin)
+        {
+            return new Label { Text = text, AutoSize = true, Font = new Font("Segoe UI", 9.5f), ForeColor = Color.FromArgb(110, 114, 130), Margin = margin };
+        }
+
+        private Panel WrapInput(Control input)
+        {
+            Panel wrap = new Panel { Dock = DockStyle.Top, Height = 44, BackColor = fieldBg };
+            Round(wrap, 10);
+            input.Font = new Font("Segoe UI", 11f);
+            input.Dock = DockStyle.None;
+            if (input is ComboBox) input.BackColor = fieldBg;
+            wrap.Resize += (s, e) =>
+            {
+                input.Width = wrap.Width - 28;
+                input.Location = new Point(14, (wrap.Height - input.Height) / 2);
+            };
+            wrap.Controls.Add(input);
+            return wrap;
+        }
+
+        private static Color Shade(Color c, float a)
+        {
+            return Color.FromArgb(c.A, (int)(c.R * (1 - a)), (int)(c.G * (1 - a)), (int)(c.B * (1 - a)));
+        }
+
+        private Button CreateFluentButton(string text, Color bgColor, Color fgColor)
+        {
+            Button btn = new Button
+            {
+                Text = text,
+                Height = 44,
+                BackColor = Color.White,
+                ForeColor = fgColor,
+                FlatStyle = FlatStyle.Flat,
+                Font = new Font("Segoe UI Semibold", 10f),
+                Cursor = Cursors.Hand,
+                TabStop = false
+            };
+            btn.FlatAppearance.BorderSize = 0;
+            btn.FlatAppearance.MouseOverBackColor = Color.White;
+            btn.FlatAppearance.MouseDownBackColor = Color.White;
+
+            Color fill = bgColor;
+            btn.MouseEnter += (s, e) => { fill = Shade(bgColor, 0.05f); btn.Invalidate(); };
+            btn.MouseLeave += (s, e) => { fill = bgColor; btn.Invalidate(); };
+            btn.MouseDown += (s, e) => { fill = Shade(bgColor, 0.10f); btn.Invalidate(); };
+            btn.MouseUp += (s, e) => { fill = Shade(bgColor, 0.05f); btn.Invalidate(); };
+
+            btn.Paint += (s, e) =>
+            {
+                Graphics g = e.Graphics;
+                g.SmoothingMode = SmoothingMode.AntiAlias;
+                g.Clear(Color.White);
+                int d = 20;
+                RectangleF r = new RectangleF(0, 0, btn.Width - 1, btn.Height - 1);
+                using (GraphicsPath p = new GraphicsPath())
+                using (SolidBrush b = new SolidBrush(fill))
+                {
+                    p.AddArc(r.X, r.Y, d, d, 180, 90);
+                    p.AddArc(r.Right - d, r.Y, d, d, 270, 90);
+                    p.AddArc(r.Right - d, r.Bottom - d, d, d, 0, 90);
+                    p.AddArc(r.X, r.Bottom - d, d, d, 90, 90);
+                    p.CloseFigure();
+                    g.FillPath(b, p);
+                }
+                TextRenderer.DrawText(g, btn.Text, btn.Font, btn.ClientRectangle, btn.ForeColor,
+                    TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
+            };
+            return btn;
+        }
+
+        private void Round(Control c, int radius)
+        {
+            Action apply = () =>
+            {
+                if (c.Width <= 0 || c.Height <= 0) return;
+                int d = radius * 2;
+                using (GraphicsPath p = new GraphicsPath())
+                {
+                    p.AddArc(0, 0, d, d, 180, 90);
+                    p.AddArc(c.Width - d, 0, d, d, 270, 90);
+                    p.AddArc(c.Width - d, c.Height - d, d, d, 0, 90);
+                    p.AddArc(0, c.Height - d, d, d, 90, 90);
+                    p.CloseFigure();
+                    c.Region = new Region(p);
+                }
+            };
+            apply();
+            c.SizeChanged += (s, e) => apply();
         }
 
         private void LoadServices()
@@ -117,7 +252,7 @@ namespace Hairdressers
                 decimal price = Convert.ToDecimal(row["price"]);
                 serviceDuration = Convert.ToInt32(row["durationMinutes"]);
 
-                lblServiceInfo.Text = $"Ціна: {price} грн | Тривалість: {serviceDuration} хв";
+                lblServiceInfo.Text = $"Ціна: {price:0.##} грн | Тривалість: {serviceDuration} хв";
                 UpdateMastersAndSlots();
             }
         }

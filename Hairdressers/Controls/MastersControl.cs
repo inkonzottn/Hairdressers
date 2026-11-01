@@ -51,7 +51,7 @@ namespace Hairdressers
             this.Dock = DockStyle.Fill;
 
             // ---------- Ліва картка ----------
-            pnlLeftContainer = new Panel { BackColor = Color.White, Padding = new Padding(20) };
+            pnlLeftContainer = new Panel { BackColor = Color.White, Padding = new Padding(16, 14, 16, 14) };
             Round(pnlLeftContainer, 18);
 
             TableLayoutPanel stack = new TableLayoutPanel
@@ -59,8 +59,9 @@ namespace Hairdressers
                 Dock = DockStyle.Fill,
                 ColumnCount = 1,
                 BackColor = Color.White,
-                AutoScroll = true
+                AutoScroll = false   // було true
             };
+
             stack.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
             pnlLeftContainer.Controls.Add(stack);
 
