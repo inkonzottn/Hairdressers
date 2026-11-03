@@ -404,8 +404,20 @@ namespace Hairdressers
                 TimeSpan serviceLength = TimeSpan.FromMinutes(serviceDurationMinutes);
                 TimeSpan bufferTime = TimeSpan.FromMinutes(15);
 
+                // не показуємо години, що вже минули
+                TimeSpan earliest = TimeSpan.Zero;
+                if (date.Date == DateTime.Today)
+                {
+                    TimeSpan now = DateTime.Now.TimeOfDay;
+                    // округлюємо вгору до кроку в 10 хв
+                    double steps = Math.Ceiling(now.TotalMinutes / step.TotalMinutes);
+                    earliest = TimeSpan.FromMinutes(steps * step.TotalMinutes);
+                }
+
                 for (TimeSpan current = workStart; current.Add(serviceLength) <= workEnd; current = current.Add(step))
                 {
+                    if (current < earliest) continue;
+
                     TimeSpan potentialEnd = current.Add(serviceLength);
                     bool isConflict = false;
 

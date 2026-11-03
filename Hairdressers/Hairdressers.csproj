@@ -88,8 +88,15 @@
     <Compile Include="AdminMainForm.Designer.cs">
       <DependentUpon>AdminMainForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="AppointmentStatusForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Calendar\DaySchedule.cs" />
+    <Compile Include="Calendar\ScheduleBoard.cs" />
     <Compile Include="Calendar\ScheduleRepository.cs" />
+    <Compile Include="ClientAppointmentsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="ClientMainForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -105,15 +112,18 @@
     <Compile Include="Controls\MastersControl.Designer.cs">
       <DependentUpon>MastersControl.cs</DependentUpon>
     </Compile>
+    <Compile Include="Controls\ScheduleControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\ScheduleControl.Designer.cs">
+      <DependentUpon>ScheduleControl.cs</DependentUpon>
+    </Compile>
     <Compile Include="CreateAppointmentForm.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Db.cs" />
     <Compile Include="LoginForm.cs">
       <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="LoginForm.Designer.cs">
-      <DependentUpon>LoginForm.cs</DependentUpon>
     </Compile>
     <Compile Include="MasterMainForm.cs">
       <SubType>Form</SubType>
@@ -132,6 +142,7 @@
     <Compile Include="Controls\ServicesControl.Designer.cs">
       <DependentUpon>ServicesControl.cs</DependentUpon>
     </Compile>
+    <Compile Include="Specialization.cs" />
     <EmbeddedResource Include="AdminMainForm.resx">
       <DependentUpon>AdminMainForm.cs</DependentUpon>
     </EmbeddedResource>
@@ -143,9 +154,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="CreateAppointmentForm.resx">
       <DependentUpon>CreateAppointmentForm.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="LoginForm.resx">
-      <DependentUpon>LoginForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="MasterMainForm.resx">
       <DependentUpon>MasterMainForm.cs</DependentUpon>

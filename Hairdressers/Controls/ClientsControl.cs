@@ -17,8 +17,7 @@ namespace Hairdressers
         private TextBox txtSearchClient, txtClientFirstName, txtClientLastName;
         private MaskedTextBox txtClientPhoneNumber;
         private DataGridView dgvClients;
-        private Button btnSearchClient, btnAddClient, btnUpdateClient, btnDeleteClient, btnCreateAppointment;
-
+        private Button btnSearchClient, btnAddClient, btnUpdateClient, btnDeleteClient, btnCreateAppointment, btnViewAppointments;
         private readonly Color accent = Color.FromArgb(99, 102, 241);
         private readonly Color fieldBg = Color.FromArgb(243, 244, 249);
 
@@ -37,7 +36,7 @@ namespace Hairdressers
             this.Dock = DockStyle.Fill;
 
             // ---------- Ліва картка ----------
-            pnlLeftContainer = new Panel { BackColor = Color.White, Padding = new Padding(20) };
+            pnlLeftContainer = new Panel { BackColor = Color.White, Padding = new Padding(20, 14, 20, 14) };
             Round(pnlLeftContainer, 18);
 
             // Вертикальний стек: кожен рядок має свою висоту, ширина = ширина картки
@@ -46,7 +45,7 @@ namespace Hairdressers
                 Dock = DockStyle.Fill,
                 ColumnCount = 1,
                 BackColor = Color.White,
-                AutoScroll = true
+                AutoScroll = false
             };
             stack.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
             pnlLeftContainer.Controls.Add(stack);
@@ -58,13 +57,14 @@ namespace Hairdressers
                 Font = new Font("Segoe UI Semibold", 15f),
                 AutoSize = true,
                 ForeColor = Color.FromArgb(30, 32, 40),
-                Margin = new Padding(0, 0, 0, 14)
+                Margin = new Padding(0, 0, 0, 0)
             });
 
             // Пошук: поле + кнопка в один рядок
             TableLayoutPanel searchRow = NewRow(2);
+            searchRow.Height = 36;   // як у полів
             searchRow.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
-            searchRow.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+            searchRow.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 100));   // було AutoSize
             txtSearchClient = WrapInput(new TextBox());
             txtSearchClient.Parent.Margin = new Padding(0, 0, 10, 0);
             txtSearchClient.KeyDown += (s, e) =>
@@ -72,12 +72,12 @@ namespace Hairdressers
                 if (e.KeyCode == Keys.Enter) { e.SuppressKeyPress = true; btnSearchClient_Click(s, e); }
             };
             btnSearchClient = CreateFluentButton("Пошук", Color.FromArgb(238, 239, 253), accent);
-            btnSearchClient.Width = 100;
+            btnSearchClient.Dock = DockStyle.Fill;   // було Width = 100
             btnSearchClient.Margin = new Padding(0);
             btnSearchClient.Click += btnSearchClient_Click;
             searchRow.Controls.Add(txtSearchClient.Parent, 0, 0);
             searchRow.Controls.Add(btnSearchClient, 1, 0);
-            searchRow.Margin = new Padding(0, 0, 0, 18);
+            searchRow.Margin = new Padding(0, 0, 0, 10);
             stack.Controls.Add(searchRow);
 
             // Поля
@@ -92,17 +92,27 @@ namespace Hairdressers
             // Кнопки
             btnAddClient = CreateFluentButton("Додати", accent, Color.White);
             btnAddClient.Click += btnAddClient_Click;
-            btnAddClient.Margin = new Padding(0, 10, 0, 10);
+            btnAddClient.Margin = new Padding(0, 4, 0, 8);
             btnAddClient.Dock = DockStyle.Top;
             stack.Controls.Add(btnAddClient);
 
             btnUpdateClient = CreateFluentButton("Редагувати", Color.FromArgb(238, 239, 253), accent);
             btnUpdateClient.Click += btnUpdateClient_Click;
-            btnUpdateClient.Margin = new Padding(0, 0, 0, 10);
+            btnUpdateClient.Margin = new Padding(0, 0, 0, 8);
             btnUpdateClient.Dock = DockStyle.Top;
             stack.Controls.Add(btnUpdateClient);
 
+            btnViewAppointments = CreateFluentButton("Записи клієнта", Color.FromArgb(243, 244, 249), Color.FromArgb(60, 64, 80));
+            btnViewAppointments.Click += btnViewAppointments_Click;
+            btnViewAppointments.Margin = new Padding(0, 0, 0, 8);
+            btnViewAppointments.Dock = DockStyle.Top;
+            stack.Controls.Add(btnViewAppointments);
+
             TableLayoutPanel bottomRow = NewRow(2);
+            bottomRow.Height = 36;
+
+
+            //TableLayoutPanel bottomRow = NewRow(2);
             bottomRow.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
             bottomRow.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
             btnDeleteClient = CreateFluentButton("Видалити", Color.FromArgb(254, 238, 238), Color.FromArgb(220, 60, 60));
@@ -238,6 +248,8 @@ namespace Hairdressers
             {
                 Text = text,
                 Height = 36,
+                MinimumSize = new Size(0, 36),
+                MaximumSize = new Size(0, 36),
                 BackColor = Color.White,
                 ForeColor = fgColor,
                 FlatStyle = FlatStyle.Flat,
@@ -357,7 +369,9 @@ namespace Hairdressers
 
         private void btnSearchClient_Click(object sender, EventArgs e)
         {
+            ClearClientInputs();
             string searchText = txtSearchClient.Text.Trim();
+            dgvClients.ClearSelection();
             LoadClients(searchText);
         }
 
@@ -526,6 +540,34 @@ namespace Hairdressers
             using (CreateAppointmentForm appointmentForm = new CreateAppointmentForm(selectedClientId))
             {
                 appointmentForm.ShowDialog(this.FindForm());
+            }
+        }
+
+        private void btnViewAppointments_Click(object sender, EventArgs e)
+        {
+            if (selectedClientId == -1)
+            {
+                MessageBox.Show("Спочатку оберіть клієнта зі списку!", "Увага", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            string name = (txtClientFirstName.Text + " " + txtClientLastName.Text).Trim();
+
+            try
+            {
+                using (ClientAppointmentsForm f = new ClientAppointmentsForm(selectedClientId, name))
+                {
+                    if (!f.HasAppointments)
+                    {
+                        MessageBox.Show("У цього клієнта ще немає записів.", "Інформація", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        return;
+                    }
+                    f.ShowDialog(this.FindForm());
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Помилка завантаження записів: " + ex.Message, "Помилка", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 

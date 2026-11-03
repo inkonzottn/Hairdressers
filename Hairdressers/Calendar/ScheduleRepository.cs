@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Data;
 using System.Data.SqlClient;
+using System.Collections.Generic;
 
 namespace Hairdressers
 {
@@ -40,7 +41,7 @@ namespace Hairdressers
 
         public DataTable GetAppointments(int masterId, DateTime date)
         {
-            string query = @"SELECT a.date AS [Час], c.firstName + ' ' + c.lastName AS [Клієнт], s.title AS [Послуга]
+            string query = @"SELECT a.id AS [id], a.date AS [Час], c.firstName + ' ' + c.lastName AS [Клієнт], s.title AS [Послуга]
                              FROM Appointments a
                              INNER JOIN Clients c ON a.clientId = c.id
                              INNER JOIN Services s ON a.serviceId = s.id
@@ -131,6 +132,66 @@ namespace Hairdressers
                 cmd.Parameters.AddWithValue("@w", s.IsWorking);
                 cmd.ExecuteNonQuery();
             }
+        }
+
+        public List<BoardMaster> GetBoard(DateTime date)
+        {
+            List<BoardMaster> list = new List<BoardMaster>();
+
+            using (SqlConnection conn = new SqlConnection(Db.ConnectionString))
+            {
+                conn.Open();
+
+                string mq = @"SELECT m.id, m.firstName, m.lastName, m.specialization, s.isWorking, s.startTime, s.endTime
+                      FROM Masters m
+                      LEFT JOIN MasterSchedules s ON s.masterId = m.id AND s.workDate = @d
+                      ORDER BY m.firstName, m.lastName";
+                using (SqlCommand cmd = new SqlCommand(mq, conn))
+                {
+                    cmd.Parameters.AddWithValue("@d", date.Date);
+                    using (SqlDataReader r = cmd.ExecuteReader())
+                        while (r.Read())
+                            list.Add(new BoardMaster
+                            {
+                                Id = Convert.ToInt32(r["id"]),
+                                Name = r["firstName"] + " " + r["lastName"],
+                                Spec = r["specialization"] as string ?? "",
+                                HasSchedule = r["isWorking"] != DBNull.Value,
+                                IsWorking = r["isWorking"] != DBNull.Value && Convert.ToBoolean(r["isWorking"]),
+                                Start = r["startTime"] as TimeSpan?,
+                                End = r["endTime"] as TimeSpan?
+                            });
+                }
+
+                string aq = @"SELECT a.id, a.masterId, a.date, a.status, c.firstName + ' ' + c.lastName AS client,
+                             s.title, s.durationMinutes
+                      FROM Appointments a
+                      INNER JOIN Clients c ON a.clientId = c.id
+                      INNER JOIN Services s ON a.serviceId = s.id
+                      WHERE CAST(a.date AS DATE) = @d
+                      ORDER BY a.date";
+                using (SqlCommand cmd = new SqlCommand(aq, conn))
+                {
+                    cmd.Parameters.AddWithValue("@d", date.Date);
+                    using (SqlDataReader r = cmd.ExecuteReader())
+                        while (r.Read())
+                        {
+                            int mId = Convert.ToInt32(r["masterId"]);
+                            BoardMaster m = list.Find(x => x.Id == mId);
+                            if (m == null) continue;
+                            m.Appointments.Add(new BoardAppointment
+                            {
+                                Id = Convert.ToInt32(r["id"]),
+                                Start = Convert.ToDateTime(r["date"]).TimeOfDay,
+                                Minutes = Convert.ToInt32(r["durationMinutes"]),
+                                Client = r["client"].ToString(),
+                                Service = r["title"].ToString(),
+                                Status = r["status"].ToString()
+                            });
+                        }
+                }
+            }
+            return list;
         }
     }
 }

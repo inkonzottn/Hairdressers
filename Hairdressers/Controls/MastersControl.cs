@@ -37,6 +37,7 @@ namespace Hairdressers
             LoadMasters();
         }
 
+
         // Викликати при поверненні на вкладку, щоб підтягнути нові послуги
         public void RefreshServices()
         {
@@ -484,12 +485,7 @@ namespace Hairdressers
         private void InitSpecializations()
         {
             cmbMasterSpecialization.Items.Clear();
-            cmbMasterSpecialization.Items.AddRange(new string[] {
-                "Жіночий майстер",
-                "Чоловічий майстер",
-                "Pro-майстер",
-                "Колорист"
-            });
+            cmbMasterSpecialization.Items.AddRange(SpecializationExtensions.AllTexts());
             cmbMasterSpecialization.DropDownStyle = ComboBoxStyle.DropDownList;
         }
 

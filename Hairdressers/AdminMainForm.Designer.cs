@@ -31,7 +31,7 @@ namespace Hairdressers
         private void InitializeComponent()
         {
             this.tcAdmin = new MaterialSkin.Controls.MaterialTabControl();
-            this.tcSchedule = new System.Windows.Forms.TabPage();
+            this.tpSchedule = new System.Windows.Forms.TabPage();
             this.tpMasters = new System.Windows.Forms.TabPage();
             this.tpClients = new System.Windows.Forms.TabPage();
             this.tpServices = new System.Windows.Forms.TabPage();
@@ -42,7 +42,7 @@ namespace Hairdressers
             // 
             // tcAdmin
             // 
-            this.tcAdmin.Controls.Add(this.tcSchedule);
+            this.tcAdmin.Controls.Add(this.tpSchedule);
             this.tcAdmin.Controls.Add(this.tpMasters);
             this.tcAdmin.Controls.Add(this.tpClients);
             this.tcAdmin.Controls.Add(this.tpServices);
@@ -50,7 +50,7 @@ namespace Hairdressers
             this.tcAdmin.Depth = 0;
             this.tcAdmin.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tcAdmin.Location = new System.Drawing.Point(0, 0);
-            this.tcAdmin.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.tcAdmin.Margin = new System.Windows.Forms.Padding(2);
             this.tcAdmin.MouseState = MaterialSkin.MouseState.HOVER;
             this.tcAdmin.Name = "tcAdmin";
             this.tcAdmin.SelectedIndex = 0;
@@ -58,23 +58,23 @@ namespace Hairdressers
             this.tcAdmin.TabIndex = 0;
             this.tcAdmin.SelectedIndexChanged += new System.EventHandler(this.tcAdmin_SelectedIndexChanged);
             // 
-            // tcSchedule
+            // tpSchedule
             // 
-            this.tcSchedule.Location = new System.Drawing.Point(8, 45);
-            this.tcSchedule.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
-            this.tcSchedule.Name = "tcSchedule";
-            this.tcSchedule.Padding = new System.Windows.Forms.Padding(2, 2, 2, 2);
-            this.tcSchedule.Size = new System.Drawing.Size(1080, 640);
-            this.tcSchedule.TabIndex = 0;
-            this.tcSchedule.Text = "Розклад";
-            this.tcSchedule.UseVisualStyleBackColor = true;
+            this.tpSchedule.Location = new System.Drawing.Point(8, 45);
+            this.tpSchedule.Margin = new System.Windows.Forms.Padding(2);
+            this.tpSchedule.Name = "tpSchedule";
+            this.tpSchedule.Padding = new System.Windows.Forms.Padding(2);
+            this.tpSchedule.Size = new System.Drawing.Size(1080, 640);
+            this.tpSchedule.TabIndex = 0;
+            this.tpSchedule.Text = "Розклад";
+            this.tpSchedule.UseVisualStyleBackColor = true;
             // 
             // tpMasters
             // 
             this.tpMasters.Location = new System.Drawing.Point(8, 45);
-            this.tpMasters.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.tpMasters.Margin = new System.Windows.Forms.Padding(2);
             this.tpMasters.Name = "tpMasters";
-            this.tpMasters.Padding = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.tpMasters.Padding = new System.Windows.Forms.Padding(2);
             this.tpMasters.Size = new System.Drawing.Size(1080, 640);
             this.tpMasters.TabIndex = 1;
             this.tpMasters.Text = "Майстри";
@@ -126,7 +126,7 @@ namespace Hairdressers
             this.Controls.Add(this.tcAdmin);
             this.Controls.Add(this.tabSelector);
             this.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.125F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.Margin = new System.Windows.Forms.Padding(4);
             this.Name = "AdminMainForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "AdminMainForm";
@@ -139,7 +139,7 @@ namespace Hairdressers
         #endregion
 
         private MaterialTabControl tcAdmin;
-        private System.Windows.Forms.TabPage tcSchedule;
+        private System.Windows.Forms.TabPage tpSchedule;
         private System.Windows.Forms.TabPage tpMasters;
         private System.Windows.Forms.TabPage tpClients;
         private System.Windows.Forms.TabPage tpServices;

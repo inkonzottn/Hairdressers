@@ -104,6 +104,14 @@ namespace Hairdressers
             // Праворуч: записи (Fill додаємо першим)
             Panel gridCard = NewCard();
             dgvAppointments = CreateStyledDataGridView();
+
+            dgvAppointments.CellClick += (s, e) =>
+            {
+                if (e.RowIndex < 0) return;
+                int id = Convert.ToInt32(dgvAppointments.Rows[e.RowIndex].Cells["id"].Value);
+                if (AppointmentStatusForm.Open(this, id)) LoadMasterDataForSelectedDate();
+            };
+
             gridCard.Controls.Add(dgvAppointments);
             lblSelectedDate = CardTitle("Записи");
             gridCard.Controls.Add(lblSelectedDate);
@@ -386,6 +394,8 @@ namespace Hairdressers
             }
 
             dgvAppointments.DataSource = schedules.GetAppointments(masterId, date);
+            if (dgvAppointments.Columns["id"] != null)
+                dgvAppointments.Columns["id"].Visible = false;
             if (dgvAppointments.Columns["Час"] != null)
                 dgvAppointments.Columns["Час"].DefaultCellStyle.Format = "HH:mm";
 

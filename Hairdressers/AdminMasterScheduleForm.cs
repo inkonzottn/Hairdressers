@@ -177,6 +177,14 @@ namespace HairdressersApp
                 ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing,
                 RowTemplate = { Height = 44 }
             };
+
+            dgvAppointments.CellClick += (s, e) =>
+            {
+                if (e.RowIndex < 0) return;
+                int id = Convert.ToInt32(dgvAppointments.Rows[e.RowIndex].Cells["id"].Value);
+                if (AppointmentStatusForm.Open(this, id)) LoadDataForSelectedDate();
+            };
+
             dgvAppointments.ColumnHeadersDefaultCellStyle.BackColor = Color.White;
             dgvAppointments.ColumnHeadersDefaultCellStyle.ForeColor = Color.FromArgb(120, 124, 140);
             dgvAppointments.ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.White;
@@ -438,7 +446,7 @@ namespace HairdressersApp
                     }
 
                     // 2. Записи клієнтів на цей день
-                    string appQuery = @"SELECT a.date AS [Час], c.firstName + ' ' + c.lastName AS [Клієнт], s.title AS [Послуга]
+                    string appQuery = @"SELECT a.id AS [id], a.date AS [Час], c.firstName + ' ' + c.lastName AS [Клієнт], s.title AS [Послуга]
                                        FROM Appointments a
                                        INNER JOIN Clients c ON a.clientId = c.id
                                        INNER JOIN Services s ON a.serviceId = s.id
@@ -462,8 +470,10 @@ namespace HairdressersApp
                                 dgvAppointments.Columns["Клієнт"].FillWeight = 35;
                                 dgvAppointments.Columns["Послуга"].FillWeight = 45;
                                 dgvAppointments.Columns["Час"].DefaultCellStyle.Format = "HH:mm";
-
                             }
+
+                            if (dgvAppointments.Columns["id"] != null)
+                                dgvAppointments.Columns["id"].Visible = false;
 
                             lblEmpty.Visible = dt.Rows.Count == 0;
                         }

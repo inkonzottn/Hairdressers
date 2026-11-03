@@ -22,8 +22,6 @@ namespace Hairdressers
 {
     public partial class AdminMainForm : MaterialForm
     {
-        private string connectionString = @"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\chorobish\source\repos\izvp\Hairdressers\Hairdressers\HairdressersDB.mdf;Integrated Security=True";
-
         public AdminMainForm()
         {
             InitializeComponent();
@@ -49,6 +47,9 @@ namespace Hairdressers
             tcAdmin.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
 
             tabSelector.BringToFront();
+
+            ScheduleControl scheduleTab = new ScheduleControl { Dock = DockStyle.Fill };
+            tpSchedule.Controls.Add(scheduleTab);
         }
 
         private void tcAdmin_SelectedIndexChanged(object sender, EventArgs e)
@@ -68,6 +69,11 @@ namespace Hairdressers
             {
                 MastersControl mastersTab = new MastersControl { Dock = DockStyle.Fill };
                 tpMasters.Controls.Add(mastersTab);
+            }
+            else if (tcAdmin.SelectedTab == tpSchedule)
+            {
+                ScheduleControl scheduleTab = new ScheduleControl { Dock = DockStyle.Fill };
+                tpSchedule.Controls.Add(scheduleTab);
             }
             else if (tcAdmin.SelectedTab == tpExit)
             {

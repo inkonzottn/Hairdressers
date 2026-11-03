@@ -218,7 +218,9 @@ namespace Hairdressers
             txtLastName = new TextBox();
             txtPhone = new MaskedTextBox { Mask = "+38 (000) 000-00-00" };
             AddField(stack, "Ім'я", txtFirstName);
+            txtFirstName.KeyPress += OnlyLetters_KeyPress;
             AddField(stack, "Прізвище", txtLastName);
+            txtLastName.KeyPress += OnlyLetters_KeyPress;
             AddField(stack, "Телефон", txtPhone);
 
             Button btnSave = CreateFluentButton("Зберегти зміни", accent, Color.White, Color.White);
@@ -538,6 +540,14 @@ namespace Hairdressers
             lblWelcome.Text = "Вітаємо, " + clientName + "!";
             MessageBox.Show("Профіль успішно оновлено!", "Успіх", MessageBoxButtons.OK, MessageBoxIcon.Information);
             return true;
+        }
+
+        private void OnlyLetters_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (!char.IsControl(e.KeyChar) && !char.IsLetter(e.KeyChar) && e.KeyChar != ' ')
+            {
+                e.Handled = true;
+            }
         }
     }
 }
