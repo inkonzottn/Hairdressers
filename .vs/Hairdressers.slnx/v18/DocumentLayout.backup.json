@@ -3,19 +3,19 @@
   "WorkspaceRootPath": "C:\\Users\\chorobish\\source\\repos\\izvp\\Hairdressers\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{DC4A033A-BFF0-4C0C-B74F-EA7B2BAC6B4D}|Hairdressers\\Hairdressers.csproj|c:\\users\\chorobish\\source\\repos\\izvp\\hairdressers\\hairdressers\\controls\\masterscontrol.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{DC4A033A-BFF0-4C0C-B74F-EA7B2BAC6B4D}|Hairdressers\\Hairdressers.csproj|solutionrelative:hairdressers\\controls\\masterscontrol.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{DC4A033A-BFF0-4C0C-B74F-EA7B2BAC6B4D}|Hairdressers\\Hairdressers.csproj|c:\\users\\chorobish\\source\\repos\\izvp\\hairdressers\\hairdressers\\mastermainform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DC4A033A-BFF0-4C0C-B74F-EA7B2BAC6B4D}|Hairdressers\\Hairdressers.csproj|solutionrelative:hairdressers\\mastermainform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{DC4A033A-BFF0-4C0C-B74F-EA7B2BAC6B4D}|Hairdressers\\Hairdressers.csproj|c:\\users\\chorobish\\source\\repos\\izvp\\hairdressers\\hairdressers\\controls\\masterscontrol.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{DC4A033A-BFF0-4C0C-B74F-EA7B2BAC6B4D}|Hairdressers\\Hairdressers.csproj|solutionrelative:hairdressers\\controls\\masterscontrol.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{DC4A033A-BFF0-4C0C-B74F-EA7B2BAC6B4D}|Hairdressers\\Hairdressers.csproj|c:\\users\\chorobish\\source\\repos\\izvp\\hairdressers\\hairdressers\\mastermainform.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DC4A033A-BFF0-4C0C-B74F-EA7B2BAC6B4D}|Hairdressers\\Hairdressers.csproj|solutionrelative:hairdressers\\mastermainform.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{DC4A033A-BFF0-4C0C-B74F-EA7B2BAC6B4D}|Hairdressers\\Hairdressers.csproj|C:\\Users\\chorobish\\source\\repos\\izvp\\Hairdressers\\hairdressers\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{DC4A033A-BFF0-4C0C-B74F-EA7B2BAC6B4D}|Hairdressers\\Hairdressers.csproj|solutionrelative:hairdressers\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{DC4A033A-BFF0-4C0C-B74F-EA7B2BAC6B4D}|Hairdressers\\Hairdressers.csproj|c:\\users\\chorobish\\source\\repos\\izvp\\hairdressers\\hairdressers\\design\\uistyle.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{DC4A033A-BFF0-4C0C-B74F-EA7B2BAC6B4D}|Hairdressers\\Hairdressers.csproj|C:\\Users\\chorobish\\source\\repos\\izvp\\Hairdressers\\hairdressers\\design\\uistyle.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{DC4A033A-BFF0-4C0C-B74F-EA7B2BAC6B4D}|Hairdressers\\Hairdressers.csproj|solutionrelative:hairdressers\\design\\uistyle.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
@@ -35,27 +35,27 @@
             {
               "$type": "Document",
               "DocumentIndex": 1,
-              "Title": "MastersControl.Designer.cs",
-              "DocumentMoniker": "C:\\Users\\chorobish\\source\\repos\\izvp\\Hairdressers\\Hairdressers\\Controls\\MastersControl.Designer.cs",
-              "RelativeDocumentMoniker": "Hairdressers\\Controls\\MastersControl.Designer.cs",
-              "ToolTip": "C:\\Users\\chorobish\\source\\repos\\izvp\\Hairdressers\\Hairdressers\\Controls\\MastersControl.Designer.cs*",
-              "RelativeToolTip": "Hairdressers\\Controls\\MastersControl.Designer.cs*",
-              "ViewState": "AgIAAGEBAAAAAAAAAAAAAKQBAAABAAAAAAAAAA==",
+              "Title": "MasterMainForm.Designer.cs",
+              "DocumentMoniker": "C:\\Users\\chorobish\\source\\repos\\izvp\\Hairdressers\\Hairdressers\\MasterMainForm.Designer.cs",
+              "RelativeDocumentMoniker": "Hairdressers\\MasterMainForm.Designer.cs",
+              "ToolTip": "C:\\Users\\chorobish\\source\\repos\\izvp\\Hairdressers\\Hairdressers\\MasterMainForm.Designer.cs",
+              "RelativeToolTip": "Hairdressers\\MasterMainForm.Designer.cs",
+              "ViewState": "AgIAAGIBAAAAAAAAAAAAwIgBAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-04T14:50:30.39Z",
+              "WhenOpened": "2026-11-04T20:16:02.213Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "MastersControl.cs",
-              "DocumentMoniker": "C:\\Users\\chorobish\\source\\repos\\izvp\\Hairdressers\\Hairdressers\\Controls\\MastersControl.cs",
-              "RelativeDocumentMoniker": "Hairdressers\\Controls\\MastersControl.cs",
-              "ToolTip": "C:\\Users\\chorobish\\source\\repos\\izvp\\Hairdressers\\Hairdressers\\Controls\\MastersControl.cs*",
-              "RelativeToolTip": "Hairdressers\\Controls\\MastersControl.cs*",
-              "ViewState": "AgIAADEAAAAAAAAAAAAQwFcAAABNAAAAAAAAAA==",
+              "Title": "MasterMainForm.cs",
+              "DocumentMoniker": "C:\\Users\\chorobish\\source\\repos\\izvp\\Hairdressers\\Hairdressers\\MasterMainForm.cs",
+              "RelativeDocumentMoniker": "Hairdressers\\MasterMainForm.cs",
+              "ToolTip": "C:\\Users\\chorobish\\source\\repos\\izvp\\Hairdressers\\Hairdressers\\MasterMainForm.cs*",
+              "RelativeToolTip": "Hairdressers\\MasterMainForm.cs*",
+              "ViewState": "AgIAAGkAAAAAAAAAAAAAAJAAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-04T14:43:11.278Z",
+              "WhenOpened": "2026-11-04T20:13:45.027Z",
               "EditorCaption": ""
             },
             {
@@ -66,7 +66,7 @@
               "RelativeDocumentMoniker": "Hairdressers\\Design\\UiStyle.cs",
               "ToolTip": "C:\\Users\\chorobish\\source\\repos\\izvp\\Hairdressers\\Hairdressers\\Design\\UiStyle.cs",
               "RelativeToolTip": "Hairdressers\\Design\\UiStyle.cs",
-              "ViewState": "AgIAAPMBAAAAAAAAAAAAwAUCAAAyAAAAAAAAAA==",
+              "ViewState": "AgIAADECAAAAAAAAAAAAwFcCAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-04T13:07:53.044Z",
               "EditorCaption": ""
@@ -77,9 +77,9 @@
               "Title": "Program.cs",
               "DocumentMoniker": "C:\\Users\\chorobish\\source\\repos\\izvp\\Hairdressers\\Hairdressers\\Program.cs",
               "RelativeDocumentMoniker": "Hairdressers\\Program.cs",
-              "ToolTip": "C:\\Users\\chorobish\\source\\repos\\izvp\\Hairdressers\\Hairdressers\\Program.cs*",
-              "RelativeToolTip": "Hairdressers\\Program.cs*",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAmwBQAAAAMAAAAAAAAAA==",
+              "ToolTip": "C:\\Users\\chorobish\\source\\repos\\izvp\\Hairdressers\\Hairdressers\\Program.cs",
+              "RelativeToolTip": "Hairdressers\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAmwBMAAAAMAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-02T16:43:33.584Z",
               "EditorCaption": ""

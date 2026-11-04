@@ -11,10 +11,10 @@ C:\Users\chorobish\source\repos\izvp\Hairdressers\Hairdressers\obj\Debug\Hairdre
 C:\Users\chorobish\source\repos\izvp\Hairdressers\Hairdressers\obj\Debug\Hairdressers.pdb
 C:\Users\chorobish\source\repos\izvp\Hairdressers\Hairdressers\obj\Debug\Hairdressers.AdminMainForm.resources
 C:\Users\chorobish\source\repos\izvp\Hairdressers\Hairdressers\obj\Debug\Hairdressers.CreateAppointmentForm.resources
-C:\Users\chorobish\source\repos\izvp\Hairdressers\Hairdressers\obj\Debug\HairdressersApp.AdminMasterScheduleForm.resources
 C:\Users\chorobish\source\repos\izvp\Hairdressers\Hairdressers\obj\Debug\Hairdressers.ClientMainForm.resources
 C:\Users\chorobish\source\repos\izvp\Hairdressers\Hairdressers\bin\Debug\MaterialSkin.dll
 C:\Users\chorobish\source\repos\izvp\Hairdressers\Hairdressers\bin\Debug\MetroFramework.dll
 C:\Users\chorobish\source\repos\izvp\Hairdressers\Hairdressers\obj\Debug\Hairdres.5F1879F8.Up2Date
 C:\Users\chorobish\source\repos\izvp\Hairdressers\Hairdressers\obj\Debug\Hairdressers.MasterMainForm.resources
-C:\Users\chorobish\source\repos\izvp\Hairdressers\Hairdressers\obj\Debug\Hairdressers.Form1.resources
+C:\Users\chorobish\source\repos\izvp\Hairdressers\Hairdressers\obj\Debug\Hairdressers.ClientsControl.resources
+C:\Users\chorobish\source\repos\izvp\Hairdressers\Hairdressers\obj\Debug\Hairdressers.AdminMasterScheduleForm.resources

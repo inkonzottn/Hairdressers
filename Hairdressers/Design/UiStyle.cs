@@ -9,7 +9,7 @@ namespace Hairdressers
 {
     public static class UiStyle
     {
-        // ---------- Палітра ----------
+        // Палітра
         public static readonly Color Accent = Color.FromArgb(99, 102, 241);
         public static readonly Color AccentSoft = Color.FromArgb(238, 239, 253);
         public static readonly Color AccentFocus = Color.FromArgb(232, 233, 252);
@@ -27,7 +27,7 @@ namespace Hairdressers
         public const int RowHeight = 44;
 
 
-        // ---------- Тема MaterialSkin (викликати в конструкторі кожної MaterialForm) ----------
+        // Тема
         public static void ApplyTheme(MaterialForm form)
         {
             MaterialSkinManager m = MaterialSkinManager.Instance;
@@ -39,20 +39,8 @@ namespace Hairdressers
                 TextShade.WHITE);
         }
 
-        // Корінь форми, який починається під шапкою MaterialForm
-        public static Panel RootUnderHeader(MaterialForm form)
-        {
-            float scale = form.DeviceDpi / 96f;
-            int headerH = (int)(64 * scale);
-            Panel root = new Panel { BackColor = PageBg, Padding = new Padding((int)(16 * scale)) };
-            Action layout = () => root.SetBounds(0, headerH, form.ClientSize.Width, form.ClientSize.Height - headerH);
-            layout();
-            form.Controls.Add(root);
-            form.SizeChanged += (s, e) => layout();
-            return root;
-        }
 
-        // ---------- Геометрія ----------
+        // Геометрія
         public static GraphicsPath RoundPath(RectangleF r, int d)
         {
             GraphicsPath p = new GraphicsPath();
@@ -81,20 +69,8 @@ namespace Hairdressers
             return Color.FromArgb(c.A, (int)(c.R * (1 - amount)), (int)(c.G * (1 - amount)), (int)(c.B * (1 - amount)));
         }
 
-        // ---------- Картки та розкладка ----------
-        public static Panel Card(Padding? padding = null)
-        {
-            Panel card = new Panel
-            {
-                Dock = DockStyle.Fill,
-                BackColor = Color.White,
-                Padding = padding ?? new Padding(20, 16, 20, 16)
-            };
-            Round(card, 18);
-            return card;
-        }
 
-        // Дві картки в UserControl: ліва фіксованої ширини, права на решту
+        // Дві картки в UserControl
         public static void SplitCards(Control host, Control left, Control right, int leftWidth = 360)
         {
             host.BackColor = PageBg;
@@ -132,269 +108,16 @@ namespace Hairdressers
             return stack;
         }
 
-        // ---------- Тексти ----------
-        public static Label Title(string text)
-        {
-            return new Label
-            {
-                Text = text,
-                AutoSize = true,
-                Font = new Font("Segoe UI Semibold", 15f),
-                ForeColor = TextTitle,
-                Margin = new Padding(0, 0, 0, 10)
-            };
-        }
 
-        public static Label Caption(string text, Padding? margin = null)
-        {
-            return new Label
-            {
-                Text = text,
-                AutoSize = true,
-                Font = new Font("Segoe UI", 9.5f),
-                ForeColor = TextMuted,
-                Margin = margin ?? new Padding(2, 0, 0, 6)
-            };
-        }
+        // Рядки
+        public static void SkinPrimary(Button b) { SkinButton(b, Accent, Color.White); }
+        public static void SkinSoft(Button b) { SkinButton(b, AccentSoft, Accent); }
+        public static void SkinDanger(Button b) { SkinButton(b, DangerBg, DangerFg); }
+        public static void SkinSuccess(Button b) { SkinButton(b, SuccessBg, SuccessFg); }
+        public static void SkinNeutral(Button b) { SkinButton(b, FieldBg, Color.FromArgb(60, 64, 80)); }
 
 
-
-        // ---------- Поля ----------
-        // Заокруглена обгортка для TextBox / MaskedTextBox / ComboBox / Label
-        public static Panel WrapInput(Control input)
-        {
-            Panel wrap = new Panel { Dock = DockStyle.Top, Height = ControlHeight, BackColor = FieldBg };
-            Round(wrap, 10);
-
-            input.Font = new Font("Segoe UI", 11f);
-            input.BackColor = FieldBg;
-            input.ForeColor = TextMain;
-            input.Dock = DockStyle.None;
-            if (input is TextBoxBase tb) tb.BorderStyle = BorderStyle.None;
-            if (input is ComboBox cb) { cb.DropDownStyle = ComboBoxStyle.DropDownList; cb.FlatStyle = FlatStyle.Flat; }
-
-            wrap.Resize += (s, e) =>
-            {
-                input.Width = wrap.Width - 28;
-                input.Location = new Point(14, (wrap.Height - input.Height) / 2);
-            };
-            input.Enter += (s, e) => { wrap.BackColor = AccentFocus; input.BackColor = AccentFocus; };
-            input.Leave += (s, e) => { wrap.BackColor = FieldBg; input.BackColor = FieldBg; };
-
-            wrap.Controls.Add(input);
-            return wrap;
-        }
-
-        // Підпис + поле на всю ширину. Повертає той самий контрол.
-        public static T Field<T>(TableLayoutPanel stack, string label, T input, int bottom = 10) where T : Control
-        {
-            stack.Controls.Add(Caption(label));
-            Panel wrap = WrapInput(input);
-            wrap.Margin = new Padding(0, 0, 0, bottom);
-            stack.Controls.Add(wrap);
-            return input;
-        }
-
-        // Два поля в один рядок
-        public static void Pair(TableLayoutPanel stack, string label1, Control c1, string label2, Control c2, int bottom = 10)
-        {
-            TableLayoutPanel t = new TableLayoutPanel
-            {
-                ColumnCount = 2,
-                RowCount = 2,
-                Dock = DockStyle.Top,
-                AutoSize = true,
-                AutoSizeMode = AutoSizeMode.GrowAndShrink,
-                BackColor = Color.White,
-                Margin = new Padding(0)
-            };
-            t.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
-            t.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
-            t.Controls.Add(Caption(label1), 0, 0);
-            t.Controls.Add(Caption(label2, new Padding(8, 0, 0, 6)), 1, 0);
-
-            Panel w1 = WrapInput(c1); w1.Margin = new Padding(0, 0, 6, bottom);
-            Panel w2 = WrapInput(c2); w2.Margin = new Padding(6, 0, 0, bottom);
-            t.Controls.Add(w1, 0, 1);
-            t.Controls.Add(w2, 1, 1);
-            stack.Controls.Add(t);
-        }
-
-        // Рядок пошуку: поле + кнопка
-        public static void SearchRow(TableLayoutPanel stack, TextBox input, Button button, int bottom = 14)
-        {
-            TableLayoutPanel row = NewRow(2);
-            row.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
-            row.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
-            Panel wrap = WrapInput(input);
-            wrap.Margin = new Padding(0, 0, 10, 0);
-            button.Width = 100;
-            button.Margin = new Padding(0);
-            row.Controls.Add(wrap, 0, 0);
-            row.Controls.Add(button, 1, 0);
-            row.Margin = new Padding(0, 0, 0, bottom);
-            stack.Controls.Add(row);
-        }
-
-        // ---------- Рядки ----------
-        public static TableLayoutPanel NewRow(int cols)
-        {
-            TableLayoutPanel row = new TableLayoutPanel
-            {
-                ColumnCount = cols,
-                RowCount = 1,
-                Dock = DockStyle.Top,
-                AutoSize = false,
-                Height = ControlHeight,
-                BackColor = Color.White,
-                Margin = new Padding(0)
-            };
-            row.RowStyles.Add(new RowStyle(SizeType.Absolute, ControlHeight));
-            return row;
-        }
-
-        // Дві кнопки в один рядок
-        public static void ButtonRow(TableLayoutPanel stack, Button left, Button right, int bottom = 10)
-        {
-            TableLayoutPanel row = NewRow(2);
-            row.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
-            row.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
-            left.Dock = DockStyle.Fill; left.Margin = new Padding(0, 0, 5, 0);
-            right.Dock = DockStyle.Fill; right.Margin = new Padding(5, 0, 0, 0);
-            row.Controls.Add(left, 0, 0);
-            row.Controls.Add(right, 1, 0);
-            row.Margin = new Padding(0, 0, 0, bottom);
-            stack.Controls.Add(row);
-        }
-
-        // Кнопка на всю ширину
-        public static void FullButton(TableLayoutPanel stack, Button b, int bottom = 10)
-        {
-            b.Dock = DockStyle.Top;
-            b.Margin = new Padding(0, 0, 0, bottom);
-            stack.Controls.Add(b);
-        }
-
-        // ---------- Кнопки ----------
-        public static Button Primary(string text) { return MakeButton(text, Accent, Color.White); }
-        public static Button Soft(string text) { return MakeButton(text, AccentSoft, Accent); }
-        public static Button Danger(string text) { return MakeButton(text, DangerBg, DangerFg); }
-        public static Button Success(string text) { return MakeButton(text, SuccessBg, SuccessFg); }
-
-        // surface: колір фону, на якому лежить кнопка (щоб кути зливалися)
-        public static Button MakeButton(string text, Color bg, Color fg, Color? surface = null)
-        {
-            Color back = surface ?? Color.White;
-            Button btn = new Button
-            {
-                Text = text,
-                Height = ControlHeight,
-                BackColor = back,
-                ForeColor = fg,
-                FlatStyle = FlatStyle.Flat,
-                Font = new Font("Segoe UI Semibold", 10f),
-                Cursor = Cursors.Hand,
-                TabStop = false
-            };
-            btn.FlatAppearance.BorderSize = 0;
-            btn.FlatAppearance.MouseOverBackColor = back;
-            btn.FlatAppearance.MouseDownBackColor = back;
-
-            Color fill = bg;
-            btn.MouseEnter += (s, e) => { fill = Shade(bg, 0.05f); btn.Invalidate(); };
-            btn.MouseLeave += (s, e) => { fill = bg; btn.Invalidate(); };
-            btn.MouseDown += (s, e) => { fill = Shade(bg, 0.10f); btn.Invalidate(); };
-            btn.MouseUp += (s, e) => { fill = Shade(bg, 0.05f); btn.Invalidate(); };
-            btn.EnabledChanged += (s, e) => btn.Invalidate();
-
-            btn.Paint += (s, e) =>
-            {
-                e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
-                e.Graphics.Clear(back);
-                Color c = btn.Enabled ? fill : Color.FromArgb(240, 241, 245);
-                Color t = btn.Enabled ? btn.ForeColor : Color.FromArgb(170, 174, 188);
-                using (GraphicsPath p = RoundPath(new RectangleF(0, 0, btn.Width - 1, btn.Height - 1), 20))
-                using (SolidBrush b = new SolidBrush(c))
-                    e.Graphics.FillPath(b, p);
-                TextRenderer.DrawText(e.Graphics, btn.Text, btn.Font, btn.ClientRectangle, t,
-                    TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
-            };
-            return btn;
-        }
-
-        // ---------- Таблиця ----------
-        //public static DataGridView Grid()
-        //{
-        //    DataGridView dgv = new DataGridView
-        //    {
-        //        Dock = DockStyle.Fill,
-        //        AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill,
-        //        AllowUserToAddRows = false,
-        //        AllowUserToResizeRows = false,
-        //        ReadOnly = true,
-        //        RowHeadersVisible = false,
-        //        SelectionMode = DataGridViewSelectionMode.FullRowSelect,
-        //        BackgroundColor = Color.White,
-        //        BorderStyle = BorderStyle.None,
-        //        CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal,
-        //        ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None,
-        //        GridColor = Color.FromArgb(238, 239, 245),
-        //        EnableHeadersVisualStyles = false,
-        //        ColumnHeadersHeight = RowHeight,
-        //        ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing,
-        //        RowTemplate = { Height = RowHeight }
-        //    };
-        //    Color head = Color.FromArgb(120, 124, 140);
-        //    dgv.ColumnHeadersDefaultCellStyle.BackColor = Color.White;
-        //    dgv.ColumnHeadersDefaultCellStyle.ForeColor = head;
-        //    dgv.ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.White;
-        //    dgv.ColumnHeadersDefaultCellStyle.SelectionForeColor = head;
-        //    dgv.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI Semibold", 10f);
-        //    dgv.ColumnHeadersDefaultCellStyle.Padding = new Padding(10, 0, 0, 0);
-        //    dgv.DefaultCellStyle.Font = new Font("Segoe UI", 10.5f);
-        //    dgv.DefaultCellStyle.ForeColor = TextMain;
-        //    dgv.DefaultCellStyle.Padding = new Padding(10, 0, 0, 0);
-        //    dgv.DefaultCellStyle.SelectionBackColor = AccentSoft;
-        //    dgv.DefaultCellStyle.SelectionForeColor = Accent;
-        //    return dgv;
-        //}
-
-        // Картка з таблицею і заголовком (Fill додається першим, Top після нього)
-        public static Panel GridCard(string title, DataGridView grid)
-        {
-            Panel card = Card(new Padding(20));
-            card.Controls.Add(grid);
-            card.Controls.Add(new Label
-            {
-                Text = title,
-                Dock = DockStyle.Top,
-                Height = 48,
-                Font = new Font("Segoe UI Semibold", 15f),
-                ForeColor = TextTitle,
-                TextAlign = ContentAlignment.MiddleLeft
-            });
-            return card;
-        }
-
-
-
-
-
-
-
-        //public static Button MakeButton(string text, Color bg, Color fg, Color? surface = null)
-        //{
-        //    Button btn = new Button
-        //    {
-        //        Text = text,
-        //        Height = ControlHeight,
-        //        Font = new Font("Segoe UI Semibold", 10f)
-        //    };
-        //    SkinButton(btn, bg, fg, surface);
-        //    return btn;
-        //}
-
-        // Стилізує існуючу кнопку (шрифт і розмір задаються дизайнером)
+        // Стилізує існуючу кнопку
         public static void SkinButton(Button btn, Color bg, Color fg, Color? surface = null)
         {
             Color back = surface ?? Color.White;
@@ -440,30 +163,34 @@ namespace Hairdressers
             l.ForeColor = TextMuted;
         }
 
-        // Обгортка і поле всередині неї створені в дизайнері
+
+        // Стилізує готову пару, панель-обгортка + поле всередині
         public static void SkinWrap(Panel wrap, Control input)
         {
             wrap.BackColor = FieldBg;
+            wrap.Height = ControlHeight;
             Round(wrap, 10);
 
             input.Font = new Font("Segoe UI", 11f);
             input.BackColor = FieldBg;
             input.ForeColor = TextMain;
+            input.Dock = DockStyle.None;
             if (input is TextBoxBase tb) tb.BorderStyle = BorderStyle.None;
 
-            Action place = () =>
+            Action center = () =>
             {
                 input.Width = wrap.Width - 28;
                 input.Location = new Point(14, (wrap.Height - input.Height) / 2);
             };
-            wrap.Resize += (s, e) => place();
+            wrap.Resize += (s, e) => center();
+            center();
+
             input.Enter += (s, e) => { wrap.BackColor = AccentFocus; input.BackColor = AccentFocus; };
             input.Leave += (s, e) => { wrap.BackColor = FieldBg; input.BackColor = FieldBg; };
-            place();
         }
 
 
-        // Кнопка навігації: активна (btn.Tag == true) фіолетова, решта прозорі
+        // Кнопка навігації, активна фіолетова, решта прозорі
         public static void SkinNav(Button btn, Color surface)
         {
             btn.Tag = false;
@@ -494,14 +221,8 @@ namespace Hairdressers
             };
         }
 
-        public static DataGridView Grid()
-        {
-            DataGridView dgv = new DataGridView { Dock = DockStyle.Fill };
-            SkinGrid(dgv);
-            return dgv;
-        }
 
-        // Стилізує існуючу таблицю (Dock і Name задає дизайнер)
+        // Стилізує існуючу таблицю
         public static void SkinGrid(DataGridView dgv)
         {
             dgv.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
@@ -532,6 +253,35 @@ namespace Hairdressers
             dgv.DefaultCellStyle.Padding = new Padding(10, 0, 0, 0);
             dgv.DefaultCellStyle.SelectionBackColor = AccentSoft;
             dgv.DefaultCellStyle.SelectionForeColor = Accent;
+        }
+
+        public static void SkinWrap(Panel wrap, Control input, int height)
+        {
+            SkinWrap(wrap, input);
+            wrap.Height = height;
+        }
+
+        // Перемикач із двох кнопок на сірій підкладці
+        public static void SkinToggle(Panel host, Button a, Button b)
+        {
+            host.BackColor = FieldBg;
+            Round(host, 14);
+            SkinNav(a, FieldBg);
+            SkinNav(b, FieldBg);
+        }
+
+        // Заголовок картки
+        public static void SkinTitle(Label l)
+        {
+            l.Font = new Font("Segoe UI Semibold", 15f);
+            l.ForeColor = TextTitle;
+        }
+
+        // Значення в блоці «підпис → значення»
+        public static void SkinValue(Label l)
+        {
+            l.Font = new Font("Segoe UI Semibold", 11f);
+            l.ForeColor = TextMain;
         }
     }
 }

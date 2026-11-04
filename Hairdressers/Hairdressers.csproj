@@ -88,13 +88,22 @@
     <Compile Include="AdminMainForm.Designer.cs">
       <DependentUpon>AdminMainForm.cs</DependentUpon>
     </Compile>
-    <Compile Include="AppointmentStatusForm.cs">
+    <Compile Include="Small Windows\AppointmentStatusForm.Designer.cs">
+      <DependentUpon>AppointmentStatusForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Small Windows\ClientAppointmentsForm.Designer.cs">
+      <DependentUpon>ClientAppointmentsForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Small Windows\AdminMasterScheduleForm.Designer.cs">
+      <DependentUpon>AdminMasterScheduleForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Small Windows\AppointmentStatusForm.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Calendar\DaySchedule.cs" />
     <Compile Include="Calendar\ScheduleBoard.cs" />
     <Compile Include="Calendar\ScheduleRepository.cs" />
-    <Compile Include="ClientAppointmentsForm.cs">
+    <Compile Include="Small Windows\ClientAppointmentsForm.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="ClientMainForm.cs">
@@ -136,19 +145,13 @@
     <Compile Include="Db.cs" />
     <Compile Include="Design\Theme.cs" />
     <Compile Include="Design\UiStyle.cs" />
-    <Compile Include="Form1.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Form1.Designer.cs">
-      <DependentUpon>Form1.cs</DependentUpon>
-    </Compile>
     <Compile Include="Small Windows\LoginForm.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="MasterMainForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="AdminMasterScheduleForm.cs">
+    <Compile Include="Small Windows\AdminMasterScheduleForm.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Calendar\MiniCalendar.cs">
@@ -172,17 +175,17 @@
     <EmbeddedResource Include="AdminMainForm.resx">
       <DependentUpon>AdminMainForm.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="AdminMasterScheduleForm.resx">
+    <EmbeddedResource Include="Small Windows\AdminMasterScheduleForm.resx">
       <DependentUpon>AdminMasterScheduleForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="ClientMainForm.resx">
       <DependentUpon>ClientMainForm.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Controls\ClientsControl.resx">
+      <DependentUpon>ClientsControl.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Small Windows\CreateAppointmentForm.resx">
       <DependentUpon>CreateAppointmentForm.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Form1.resx">
-      <DependentUpon>Form1.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="MasterMainForm.resx">
       <DependentUpon>MasterMainForm.cs</DependentUpon>

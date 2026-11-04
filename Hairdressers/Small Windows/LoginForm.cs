@@ -1,4 +1,4 @@
-﻿using HairdressersApp;
+﻿using Hairdressers;
 using MaterialSkin.Controls;
 using System;
 using System.Data.SqlClient;

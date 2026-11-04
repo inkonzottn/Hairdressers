@@ -1,4 +1,4 @@
-﻿using HairdressersApp;
+﻿using Hairdressers;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -26,17 +26,14 @@ namespace Hairdressers
             ApplyStyle();
         }
 
-        // Стилі з UiStyle (працює і в дизайнері, БД тут не чіпаємо)
         private void ApplyStyle()
         {
             UiStyle.SkinCard(pnlLeftContainer);
             UiStyle.SkinCard(pnlRightContainer);
 
-            // підписи
             foreach (Label l in new[] { lblFirstName, lblLastName, lblSpec, lblLogin, lblPassword, lblServices })
                 UiStyle.SkinCaption(l);
 
-            // поля
             UiStyle.SkinWrap(wrapSearch, txtSearchMaster);
             UiStyle.SkinWrap(wrapFirstName, txtMasterFirstName);
             UiStyle.SkinWrap(wrapLastName, txtMasterLastName);
@@ -44,24 +41,21 @@ namespace Hairdressers
             UiStyle.SkinWrap(wrapLogin, txtMasterLogin);
             UiStyle.SkinWrap(wrapPassword, txtMasterPassword);
 
-            // список послуг
             listWrap.BackColor = UiStyle.FieldBg;
             UiStyle.Round(listWrap, 10);
             clbMasterServices.BackColor = UiStyle.FieldBg;
             clbMasterServices.ForeColor = UiStyle.TextMain;
 
-            // кнопки
-            UiStyle.SkinButton(btnSearchMaster, UiStyle.AccentSoft, UiStyle.Accent);
-            UiStyle.SkinButton(btnAddMaster, UiStyle.Accent, Color.White);
-            UiStyle.SkinButton(btnUpdateMaster, UiStyle.AccentSoft, UiStyle.Accent);
-            UiStyle.SkinButton(btnDeleteMaster, UiStyle.DangerBg, UiStyle.DangerFg);
-            UiStyle.SkinButton(btnSchedule, UiStyle.SuccessBg, UiStyle.SuccessFg);
+            UiStyle.SkinSoft(btnSearchMaster);
+            UiStyle.SkinPrimary(btnAddMaster);
+            UiStyle.SkinSoft(btnUpdateMaster);
+            UiStyle.SkinDanger(btnDeleteMaster);
+            UiStyle.SkinSuccess(btnSchedule);
 
-            // таблиця
             UiStyle.SkinGrid(dgvMasters);
+            UiStyle.SplitCards(this, pnlLeftContainer, pnlRightContainer);
         }
 
-        // Завантаження даних лише в роботі програми, не в дизайнері
         private void MastersControl_Load(object sender, EventArgs e)
         {
             if (DesignMode) return;
@@ -70,7 +64,6 @@ namespace Hairdressers
             LoadMasters();
         }
 
-        // Викликати при поверненні на вкладку, щоб підтягнути нові послуги
         public void RefreshServices()
         {
             InitServices();
@@ -85,14 +78,7 @@ namespace Hairdressers
             }
         }
 
-        // ==================== БІЗНЕС-ЛОГІКА (без змін) ====================
-
-        // ==================== БІЗНЕС-ЛОГІКА (без змін) ====================
-
-        //private SqlConnection GetConnection()
-        //{
-        //    return new SqlConnection(connectionString);
-        //}
+        // ЛОГІКА
 
         private void OnlyLetters_KeyPress(object sender, KeyPressEventArgs e)
         {

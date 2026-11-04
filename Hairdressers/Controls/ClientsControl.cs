@@ -2,7 +2,6 @@
 using System.Data;
 using System.Data.SqlClient;
 using System.Drawing;
-using System.Drawing.Drawing2D;
 using System.Windows.Forms;
 
 namespace Hairdressers
@@ -10,65 +9,62 @@ namespace Hairdressers
     public partial class ClientsControl : UserControl
     {
         private int selectedClientId = -1;
-        private string connectionString = @"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\chorobish\source\repos\izvp\Hairdressers\Hairdressers\HairdressersDB.mdf;Integrated Security=True";
-        private Panel pnlLeftContainer, pnlRightContainer;
-        private TextBox txtSearchClient, txtClientFirstName, txtClientLastName;
-        private MaskedTextBox txtClientPhoneNumber;
-        private DataGridView dgvClients;
-        private Button btnSearchClient, btnAddClient, btnUpdateClient, btnDeleteClient, btnCreateAppointment;
 
         public ClientsControl()
         {
             InitializeComponent();
-            InitializeCustomLayout();
+            ApplyStyle();
             LoadClients();
         }
 
-        private void InitializeCustomLayout()
+        // СТИЛЬ
+
+        private void ApplyStyle()
         {
-            pnlLeftContainer = UiStyle.Card();
-            TableLayoutPanel stack = UiStyle.Stack(pnlLeftContainer);
-            stack.Controls.Add(UiStyle.Title("Клієнти"));
+            UiStyle.SkinCard(pnlLeftContainer);
+            UiStyle.SkinCard(pnlRightContainer);
 
-            txtSearchClient = new TextBox();
-            btnSearchClient = UiStyle.Soft("Пошук");
-            btnSearchClient.Click += btnSearchClient_Click;
-            txtSearchClient.KeyDown += (s, e) =>
-            {
-                if (e.KeyCode == Keys.Enter) { e.SuppressKeyPress = true; btnSearchClient_Click(s, e); }
-            };
-            UiStyle.SearchRow(stack, txtSearchClient, btnSearchClient);
+            foreach (Label l in new[] { lblFirst, lblLast, lblPhone })
+                UiStyle.SkinCaption(l);
 
-            txtClientFirstName = UiStyle.Field(stack, "Ім'я", new TextBox());
-            txtClientFirstName.KeyPress += OnlyLetters_KeyPress;
-            txtClientLastName = UiStyle.Field(stack, "Прізвище", new TextBox());
-            txtClientLastName.KeyPress += OnlyLetters_KeyPress;
-            txtClientPhoneNumber = UiStyle.Field(stack, "Телефон", new MaskedTextBox { Mask = "+38 (000) 000-00-00" }, 18);
+            UiStyle.SkinWrap(wrapSearch, txtSearchClient);
+            UiStyle.SkinWrap(wrapFirst, txtClientFirstName);
+            UiStyle.SkinWrap(wrapLast, txtClientLastName);
+            UiStyle.SkinWrap(wrapPhone, txtClientPhoneNumber);
 
-            btnAddClient = UiStyle.Primary("Додати");
-            btnAddClient.Click += btnAddClient_Click;
-            UiStyle.FullButton(stack, btnAddClient);
+            UiStyle.SkinSoft(btnSearchClient);
+            UiStyle.SkinPrimary(btnAddClient);
+            UiStyle.SkinSoft(btnUpdateClient);
+            UiStyle.SkinNeutral(btnViewAppointments);
+            UiStyle.SkinDanger(btnDeleteClient);
+            UiStyle.SkinSuccess(btnCreateAppointment);
 
-            btnUpdateClient = UiStyle.Soft("Редагувати");
-            btnUpdateClient.Click += btnUpdateClient_Click;
-            UiStyle.FullButton(stack, btnUpdateClient);
-
-            btnDeleteClient = UiStyle.Danger("Видалити");
-            btnDeleteClient.Click += btnDeleteClient_Click;
-            btnCreateAppointment = UiStyle.Success("Запис");
-            btnCreateAppointment.Click += btnCreateAppointment_Click;
-            UiStyle.ButtonRow(stack, btnDeleteClient, btnCreateAppointment, 0);
-
-            dgvClients = UiStyle.Grid();
-            dgvClients.CellClick += dgvClients_CellClick;
-            pnlRightContainer = UiStyle.GridCard("Список клієнтів", dgvClients);
-
+            UiStyle.SkinGrid(dgvClients);
             UiStyle.SplitCards(this, pnlLeftContainer, pnlRightContainer);
         }
 
+        // ОБРОБНИКИ
+
+        private void txtSearchClient_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter)
+            {
+                e.SuppressKeyPress = true;
+                btnSearchClient_Click(sender, e);
+            }
+        }
+
+        private void dgvClients_DataBindingComplete(object sender, DataGridViewBindingCompleteEventArgs e)
+        {
+            dgvClients.ClearSelection();
+            dgvClients.CurrentCell = null;
+        }
+
+        // ЛОГІКА
+
         private SqlConnection GetConnection()
         {
-            return new SqlConnection(connectionString);
+            return new SqlConnection(Db.ConnectionString);
         }
 
         private void LoadClients(string searchQuery = "")
@@ -101,7 +97,6 @@ namespace Hairdressers
                             if (dgvClients.Columns["id"] != null)
                                 dgvClients.Columns["id"].Visible = false;
 
-                            // красиві заголовки (імена колонок для логіки не змінюються)
                             dgvClients.Columns["firstName"].HeaderText = "Ім'я";
                             dgvClients.Columns["lastName"].HeaderText = "Прізвище";
                             dgvClients.Columns["phoneNumber"].HeaderText = "Телефон";
