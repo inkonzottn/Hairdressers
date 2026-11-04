@@ -17,3 +17,4 @@ C:\Users\chorobish\source\repos\izvp\Hairdressers\Hairdressers\bin\Debug\Materia
 C:\Users\chorobish\source\repos\izvp\Hairdressers\Hairdressers\bin\Debug\MetroFramework.dll
 C:\Users\chorobish\source\repos\izvp\Hairdressers\Hairdressers\obj\Debug\Hairdres.5F1879F8.Up2Date
 C:\Users\chorobish\source\repos\izvp\Hairdressers\Hairdressers\obj\Debug\Hairdressers.MasterMainForm.resources
+C:\Users\chorobish\source\repos\izvp\Hairdressers\Hairdressers\obj\Debug\Hairdressers.Form1.resources

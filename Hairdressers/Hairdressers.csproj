@@ -100,6 +100,9 @@
     <Compile Include="ClientMainForm.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="ClientMainForm.Designer.cs">
+      <DependentUpon>ClientMainForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="Controls\ClientsControl.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -118,11 +121,28 @@
     <Compile Include="Controls\ScheduleControl.Designer.cs">
       <DependentUpon>ScheduleControl.cs</DependentUpon>
     </Compile>
-    <Compile Include="CreateAppointmentForm.cs">
+    <Compile Include="MasterMainForm.Designer.cs">
+      <DependentUpon>MasterMainForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Small Windows\LoginForm.Designer.cs">
+      <DependentUpon>LoginForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Small Windows\CreateAppointmentForm.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="Small Windows\CreateAppointmentForm.Designer.cs">
+      <DependentUpon>CreateAppointmentForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="Db.cs" />
-    <Compile Include="LoginForm.cs">
+    <Compile Include="Design\Theme.cs" />
+    <Compile Include="Design\UiStyle.cs" />
+    <Compile Include="Form1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form1.Designer.cs">
+      <DependentUpon>Form1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Small Windows\LoginForm.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="MasterMainForm.cs">
@@ -133,6 +153,12 @@
     </Compile>
     <Compile Include="Calendar\MiniCalendar.cs">
       <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Small Windows\ProfileForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Small Windows\ProfileForm.Designer.cs">
+      <DependentUpon>ProfileForm.cs</DependentUpon>
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -152,8 +178,11 @@
     <EmbeddedResource Include="ClientMainForm.resx">
       <DependentUpon>ClientMainForm.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="CreateAppointmentForm.resx">
+    <EmbeddedResource Include="Small Windows\CreateAppointmentForm.resx">
       <DependentUpon>CreateAppointmentForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form1.resx">
+      <DependentUpon>Form1.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="MasterMainForm.resx">
       <DependentUpon>MasterMainForm.cs</DependentUpon>
@@ -202,5 +231,6 @@
       <Install>false</Install>
     </BootstrapperPackage>
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
