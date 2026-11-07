@@ -101,7 +101,7 @@ namespace Hairdressers
             }
         }
 
-        // кількість записів по днях місяця (індекс 0 = 1-ше число), для графіка
+        // кількість записів по днях місяця для графіка
         public int[] GetMonthCounts(int masterId, int year, int month)
         {
             int[] counts = new int[DateTime.DaysInMonth(year, month)];

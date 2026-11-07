@@ -7,16 +7,8 @@
       "RelativeMoniker": "D:0:0:{DC4A033A-BFF0-4C0C-B74F-EA7B2BAC6B4D}|Hairdressers\\Hairdressers.csproj|solutionrelative:hairdressers\\mastermainform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{DC4A033A-BFF0-4C0C-B74F-EA7B2BAC6B4D}|Hairdressers\\Hairdressers.csproj|c:\\users\\chorobish\\source\\repos\\izvp\\hairdressers\\hairdressers\\mastermainform.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{DC4A033A-BFF0-4C0C-B74F-EA7B2BAC6B4D}|Hairdressers\\Hairdressers.csproj|solutionrelative:hairdressers\\mastermainform.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{DC4A033A-BFF0-4C0C-B74F-EA7B2BAC6B4D}|Hairdressers\\Hairdressers.csproj|C:\\Users\\chorobish\\source\\repos\\izvp\\Hairdressers\\hairdressers\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{DC4A033A-BFF0-4C0C-B74F-EA7B2BAC6B4D}|Hairdressers\\Hairdressers.csproj|solutionrelative:hairdressers\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{DC4A033A-BFF0-4C0C-B74F-EA7B2BAC6B4D}|Hairdressers\\Hairdressers.csproj|C:\\Users\\chorobish\\source\\repos\\izvp\\Hairdressers\\hairdressers\\design\\uistyle.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{DC4A033A-BFF0-4C0C-B74F-EA7B2BAC6B4D}|Hairdressers\\Hairdressers.csproj|solutionrelative:hairdressers\\design\\uistyle.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{DC4A033A-BFF0-4C0C-B74F-EA7B2BAC6B4D}|Hairdressers\\Hairdressers.csproj|c:\\users\\chorobish\\source\\repos\\izvp\\hairdressers\\hairdressers\\uistyle.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DC4A033A-BFF0-4C0C-B74F-EA7B2BAC6B4D}|Hairdressers\\Hairdressers.csproj|solutionrelative:hairdressers\\uistyle.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -26,23 +18,27 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 2,
+          "SelectedChildIndex": 3,
           "Children": [
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
             },
             {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{c6f34f0d-7ae5-4f3a-be61-fe0c21ae9eb8}"
+            },
+            {
               "$type": "Document",
               "DocumentIndex": 1,
-              "Title": "MasterMainForm.Designer.cs",
-              "DocumentMoniker": "C:\\Users\\chorobish\\source\\repos\\izvp\\Hairdressers\\Hairdressers\\MasterMainForm.Designer.cs",
-              "RelativeDocumentMoniker": "Hairdressers\\MasterMainForm.Designer.cs",
-              "ToolTip": "C:\\Users\\chorobish\\source\\repos\\izvp\\Hairdressers\\Hairdressers\\MasterMainForm.Designer.cs",
-              "RelativeToolTip": "Hairdressers\\MasterMainForm.Designer.cs",
-              "ViewState": "AgIAAGIBAAAAAAAAAAAAwIgBAAABAAAAAAAAAA==",
+              "Title": "UiStyle.cs",
+              "DocumentMoniker": "C:\\Users\\chorobish\\source\\repos\\izvp\\Hairdressers\\Hairdressers\\UiStyle.cs",
+              "RelativeDocumentMoniker": "Hairdressers\\UiStyle.cs",
+              "ToolTip": "C:\\Users\\chorobish\\source\\repos\\izvp\\Hairdressers\\Hairdressers\\UiStyle.cs",
+              "RelativeToolTip": "Hairdressers\\UiStyle.cs",
+              "ViewState": "AgIAAPoAAAAAAAAAAAAiwBEBAAAtAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-04T20:16:02.213Z",
+              "WhenOpened": "2026-11-06T19:05:02.647Z",
               "EditorCaption": ""
             },
             {
@@ -51,37 +47,11 @@
               "Title": "MasterMainForm.cs",
               "DocumentMoniker": "C:\\Users\\chorobish\\source\\repos\\izvp\\Hairdressers\\Hairdressers\\MasterMainForm.cs",
               "RelativeDocumentMoniker": "Hairdressers\\MasterMainForm.cs",
-              "ToolTip": "C:\\Users\\chorobish\\source\\repos\\izvp\\Hairdressers\\Hairdressers\\MasterMainForm.cs*",
-              "RelativeToolTip": "Hairdressers\\MasterMainForm.cs*",
-              "ViewState": "AgIAAGkAAAAAAAAAAAAAAJAAAAABAAAAAAAAAA==",
+              "ToolTip": "C:\\Users\\chorobish\\source\\repos\\izvp\\Hairdressers\\Hairdressers\\MasterMainForm.cs",
+              "RelativeToolTip": "Hairdressers\\MasterMainForm.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAuwAoAAAAdAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-04T20:13:45.027Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "UiStyle.cs",
-              "DocumentMoniker": "C:\\Users\\chorobish\\source\\repos\\izvp\\Hairdressers\\Hairdressers\\Design\\UiStyle.cs",
-              "RelativeDocumentMoniker": "Hairdressers\\Design\\UiStyle.cs",
-              "ToolTip": "C:\\Users\\chorobish\\source\\repos\\izvp\\Hairdressers\\Hairdressers\\Design\\UiStyle.cs",
-              "RelativeToolTip": "Hairdressers\\Design\\UiStyle.cs",
-              "ViewState": "AgIAADECAAAAAAAAAAAAwFcCAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-04T13:07:53.044Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "Program.cs",
-              "DocumentMoniker": "C:\\Users\\chorobish\\source\\repos\\izvp\\Hairdressers\\Hairdressers\\Program.cs",
-              "RelativeDocumentMoniker": "Hairdressers\\Program.cs",
-              "ToolTip": "C:\\Users\\chorobish\\source\\repos\\izvp\\Hairdressers\\Hairdressers\\Program.cs",
-              "RelativeToolTip": "Hairdressers\\Program.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAmwBMAAAAMAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-02T16:43:33.584Z",
+              "WhenOpened": "2026-11-06T19:00:11.938Z",
               "EditorCaption": ""
             }
           ]

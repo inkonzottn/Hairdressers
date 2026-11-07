@@ -143,8 +143,7 @@
       <DependentUpon>CreateAppointmentForm.cs</DependentUpon>
     </Compile>
     <Compile Include="Db.cs" />
-    <Compile Include="Design\Theme.cs" />
-    <Compile Include="Design\UiStyle.cs" />
+    <Compile Include="UiStyle.cs" />
     <Compile Include="Small Windows\LoginForm.cs">
       <SubType>Form</SubType>
     </Compile>
