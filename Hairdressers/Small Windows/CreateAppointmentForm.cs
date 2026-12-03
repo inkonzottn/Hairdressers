@@ -10,9 +10,7 @@ namespace Hairdressers
 {
     public partial class CreateAppointmentForm : MaterialForm
     {
-        private string connectionString = @"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\chorobish\source\repos\izvp\Hairdressers\Hairdressers\HairdressersDB.mdf;Integrated Security=True";
         private int clientId;
-
         private int selectedServiceId = -1;
         private int selectedMasterId = -1;
         private int serviceDuration = 0;
@@ -82,7 +80,7 @@ namespace Hairdressers
 
         private void LoadServices()
         {
-            using (SqlConnection conn = new SqlConnection(connectionString))
+            using (SqlConnection conn = new SqlConnection(Db.ConnectionString))
             {
                 conn.Open();
                 string query = "SELECT id, title, price, durationMinutes FROM Services";
@@ -122,7 +120,7 @@ namespace Hairdressers
 
             DateTime selectedDate = dtpDate.Value.Date;
 
-            using (SqlConnection conn = new SqlConnection(connectionString))
+            using (SqlConnection conn = new SqlConnection(Db.ConnectionString))
             {
                 conn.Open();
                 string query = @"
@@ -206,7 +204,7 @@ namespace Hairdressers
             TimeSpan workEnd = TimeSpan.Zero;
             bool isWorking = false;
 
-            using (SqlConnection conn = new SqlConnection(connectionString))
+            using (SqlConnection conn = new SqlConnection(Db.ConnectionString))
             {
                 conn.Open();
 
@@ -238,7 +236,8 @@ namespace Hairdressers
                     SELECT a.date, s.durationMinutes 
                     FROM Appointments a
                     INNER JOIN Services s ON a.serviceId = s.id
-                    WHERE a.masterId = @mId AND CAST(a.date AS DATE) = @wDate";
+                    WHERE a.masterId = @mId AND CAST(a.date AS DATE) = @wDate
+                    AND a.status <> N'Скасовано'";
 
                 List<(TimeSpan start, TimeSpan endWithBuffer)> busyIntervals = new List<(TimeSpan, TimeSpan)>();
 
@@ -314,7 +313,7 @@ namespace Hairdressers
             TimeSpan selectedTime = TimeSpan.Parse(lstAvailableSlots.SelectedItem.ToString());
             DateTime fullAppointmentDateTime = dtpDate.Value.Date.Add(selectedTime);
 
-            using (SqlConnection conn = new SqlConnection(connectionString))
+            using (SqlConnection conn = new SqlConnection(Db.ConnectionString))
             {
                 conn.Open();
                 string insertQuery = "INSERT INTO Appointments (clientId, masterId, serviceId, date, status) VALUES (@clientId, @masterId, @serviceId, @date, @status)";

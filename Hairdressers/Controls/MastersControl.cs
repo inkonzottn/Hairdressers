@@ -66,7 +66,17 @@ namespace Hairdressers
 
         public void RefreshServices()
         {
+            var checkedIds = new List<int>();
+            foreach (DataRowView r in clbMasterServices.CheckedItems)
+                checkedIds.Add(Convert.ToInt32(r["id"]));
+
             InitServices();
+
+            for (int i = 0; i < clbMasterServices.Items.Count; i++)
+            {
+                int id = Convert.ToInt32(((DataRowView)clbMasterServices.Items[i])["id"]);
+                if (checkedIds.Contains(id)) clbMasterServices.SetItemChecked(i, true);
+            }
         }
 
         private void txtSearchMaster_KeyDown(object sender, KeyEventArgs e)
@@ -488,6 +498,13 @@ namespace Hairdressers
             {
                 scheduleForm.ShowDialog(this.FindForm());
             }
+        }
+
+        protected override void OnVisibleChanged(EventArgs e)
+        {
+            base.OnVisibleChanged(e);
+            if (Visible && !DesignMode && clbMasterServices.IsHandleCreated)
+                RefreshServices();
         }
     }
 }

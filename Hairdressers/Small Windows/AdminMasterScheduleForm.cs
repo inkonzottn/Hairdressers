@@ -25,6 +25,7 @@ namespace Hairdressers
             UiStyle.ApplyTheme(this);
             ApplySkin();
 
+            calendar.DateSelected += (s, e) => LoadDataForSelectedDate();
             lblMasterName.Text = masterName;
             LoadDataForSelectedDate();
         }
@@ -133,6 +134,8 @@ namespace Hairdressers
                             }
                             else
                             {
+                                chkIsWorking.Checked = false;
+                                ToggleTimeInputs(false);
                                 SetTime(txtStart, new TimeSpan(9, 0, 0));
                                 SetTime(txtEnd, new TimeSpan(18, 0, 0));
                             }
@@ -144,7 +147,7 @@ namespace Hairdressers
                                        FROM Appointments a
                                        INNER JOIN Clients c ON a.clientId = c.id
                                        INNER JOIN Services s ON a.serviceId = s.id
-                                       WHERE a.masterId = @mId AND CAST(a.date AS DATE) = @wDate
+                                       WHERE a.masterId = @mId AND CAST(a.date AS DATE) = @wDate AND a.status <> N'Скасовано'
                                        ORDER BY a.date";
 
                     using (SqlCommand cmdApp = new SqlCommand(appQuery, conn))

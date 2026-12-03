@@ -14,9 +14,6 @@ namespace Hairdressers
         private string clientName;
         private float scale;
 
-        private TextBox txtFirstName, txtLastName;
-        private MaskedTextBox txtPhone;
-
         public ClientMainForm(int clientId, string clientName)
         {
             this.clientId = clientId;
@@ -105,13 +102,21 @@ namespace Hairdressers
         private void ShowProfileDialog()
         {
             using (ProfileForm f = new ProfileForm(clientId))
+                f.ShowDialog(this);
+
+            using (SqlConnection conn = new SqlConnection(Db.ConnectionString))
+            using (SqlCommand cmd = new SqlCommand("SELECT firstName FROM Clients WHERE id = @id", conn))
             {
-                if (f.ShowDialog(this) == DialogResult.OK)
+                cmd.Parameters.AddWithValue("@id", clientId);
+                conn.Open();
+                object result = cmd.ExecuteScalar();
+                if (result != null)
                 {
-                    clientName = f.FirstName;
+                    clientName = result.ToString();
                     lblWelcome.Text = "Вітаємо, " + clientName + "!";
                 }
             }
+            LoadClientData();
         }
 
         private void FormatGrid(DataGridView g)

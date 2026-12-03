@@ -1,8 +1,11 @@
-﻿namespace Hairdressers
+﻿using System.Configuration;
+using System.Configuration;
+
+namespace Hairdressers
 {
     public static class Db
     {
-        public const string ConnectionString =
-            @"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\chorobish\source\repos\izvp\Hairdressers\Hairdressers\HairdressersDB.mdf;Integrated Security=True";
+        public static string ConnectionString =>
+            ConfigurationManager.ConnectionStrings["HairdressersDB"].ConnectionString;
     }
 }

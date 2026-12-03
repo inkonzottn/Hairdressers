@@ -45,7 +45,7 @@ namespace Hairdressers
                              FROM Appointments a
                              INNER JOIN Clients c ON a.clientId = c.id
                              INNER JOIN Services s ON a.serviceId = s.id
-                             WHERE a.masterId = @mId AND CAST(a.date AS DATE) = @d
+                             WHERE a.masterId = @mId AND CAST(a.date AS DATE) = @d AND a.status <> N'Скасовано'
                              ORDER BY a.date";
 
             using (SqlConnection conn = new SqlConnection(Db.ConnectionString))
@@ -108,7 +108,7 @@ namespace Hairdressers
 
             using (SqlConnection conn = new SqlConnection(Db.ConnectionString))
             using (SqlCommand cmd = new SqlCommand(
-                "SELECT DAY(date) FROM Appointments WHERE masterId = @mId AND YEAR(date) = @y AND MONTH(date) = @m", conn))
+                "SELECT DAY(date) FROM Appointments as a WHERE masterId = @mId AND YEAR(date) = @y AND MONTH(date) = @m AND a.status <> N'Скасовано'", conn))
             {
                 cmd.Parameters.AddWithValue("@mId", masterId);
                 cmd.Parameters.AddWithValue("@y", year);

@@ -11,7 +11,6 @@ namespace Hairdressers
 {
     public partial class LoginForm : MaterialForm
     {
-        private string connectionString = @"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\chorobish\source\repos\izvp\Hairdressers\Hairdressers\HairdressersDB.mdf;Integrated Security=True";
         private bool isStaffMode = true;
 
         public LoginForm()
@@ -252,7 +251,7 @@ namespace Hairdressers
 
         private SqlConnection GetConnection()
         {
-            return new SqlConnection(connectionString);
+            return new SqlConnection(Db.ConnectionString);
         }
 
         private void LoadClientMainForm(int id, string name, string role)

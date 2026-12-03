@@ -79,6 +79,9 @@ namespace Hairdressers
 
         public void SetData(List<BoardMaster> data, DateTime day, bool resetScroll)
         {
+            foreach (BoardMaster m in data)
+                m.Appointments.RemoveAll(a => a.Status == "Скасовано");
+
             masters = data;
             date = day.Date;
 

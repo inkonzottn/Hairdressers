@@ -36,15 +36,19 @@
             this.pnlCard.Controls.Add(this.board);
             this.pnlCard.Controls.Add(this.pnlBar);
             this.pnlCard.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlCard.Location = new System.Drawing.Point(20, 20);
             this.pnlCard.Name = "pnlCard";
             this.pnlCard.Padding = new System.Windows.Forms.Padding(20);
+            this.pnlCard.Size = new System.Drawing.Size(1893, 1155);
             this.pnlCard.TabIndex = 0;
             // 
             // board
             // 
             this.board.BackColor = System.Drawing.Color.White;
             this.board.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.board.Location = new System.Drawing.Point(20, 76);
             this.board.Name = "board";
+            this.board.Size = new System.Drawing.Size(1853, 1059);
             this.board.TabIndex = 0;
             // 
             // pnlBar
@@ -53,8 +57,9 @@
             this.pnlBar.Controls.Add(this.flowNav);
             this.pnlBar.Controls.Add(this.lblHeader);
             this.pnlBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnlBar.Location = new System.Drawing.Point(20, 20);
             this.pnlBar.Name = "pnlBar";
-            this.pnlBar.Size = new System.Drawing.Size(960, 56);
+            this.pnlBar.Size = new System.Drawing.Size(1853, 56);
             this.pnlBar.TabIndex = 1;
             // 
             // flowNav
@@ -67,16 +72,19 @@
             this.flowNav.Controls.Add(this.btnNext);
             this.flowNav.Controls.Add(this.btnToday);
             this.flowNav.Dock = System.Windows.Forms.DockStyle.Right;
+            this.flowNav.Location = new System.Drawing.Point(1323, 0);
             this.flowNav.Name = "flowNav";
-            this.flowNav.WrapContents = false;
+            this.flowNav.Size = new System.Drawing.Size(530, 56);
             this.flowNav.TabIndex = 0;
+            this.flowNav.WrapContents = false;
             // 
             // btnPrev
             // 
-            this.btnPrev.BackColor = System.Drawing.Color.FromArgb(238, 239, 253);
+            this.btnPrev.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(238)))), ((int)(((byte)(239)))), ((int)(((byte)(253)))));
             this.btnPrev.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnPrev.Font = new System.Drawing.Font("Segoe UI Semibold", 12F);
-            this.btnPrev.ForeColor = System.Drawing.Color.FromArgb(99, 102, 241);
+            this.btnPrev.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(99)))), ((int)(((byte)(102)))), ((int)(((byte)(241)))));
+            this.btnPrev.Location = new System.Drawing.Point(0, 10);
             this.btnPrev.Margin = new System.Windows.Forms.Padding(0, 10, 8, 0);
             this.btnPrev.Name = "btnPrev";
             this.btnPrev.Size = new System.Drawing.Size(44, 36);
@@ -88,7 +96,8 @@
             // lblDate
             // 
             this.lblDate.Font = new System.Drawing.Font("Segoe UI Semibold", 11F);
-            this.lblDate.ForeColor = System.Drawing.Color.FromArgb(40, 42, 55);
+            this.lblDate.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(42)))), ((int)(((byte)(55)))));
+            this.lblDate.Location = new System.Drawing.Point(52, 10);
             this.lblDate.Margin = new System.Windows.Forms.Padding(0, 10, 8, 0);
             this.lblDate.Name = "lblDate";
             this.lblDate.Size = new System.Drawing.Size(300, 36);
@@ -98,10 +107,11 @@
             // 
             // btnNext
             // 
-            this.btnNext.BackColor = System.Drawing.Color.FromArgb(238, 239, 253);
+            this.btnNext.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(238)))), ((int)(((byte)(239)))), ((int)(((byte)(253)))));
             this.btnNext.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnNext.Font = new System.Drawing.Font("Segoe UI Semibold", 12F);
-            this.btnNext.ForeColor = System.Drawing.Color.FromArgb(99, 102, 241);
+            this.btnNext.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(99)))), ((int)(((byte)(102)))), ((int)(((byte)(241)))));
+            this.btnNext.Location = new System.Drawing.Point(360, 10);
             this.btnNext.Margin = new System.Windows.Forms.Padding(0, 10, 16, 0);
             this.btnNext.Name = "btnNext";
             this.btnNext.Size = new System.Drawing.Size(44, 36);
@@ -112,10 +122,11 @@
             // 
             // btnToday
             // 
-            this.btnToday.BackColor = System.Drawing.Color.FromArgb(99, 102, 241);
+            this.btnToday.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(99)))), ((int)(((byte)(102)))), ((int)(((byte)(241)))));
             this.btnToday.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnToday.Font = new System.Drawing.Font("Segoe UI Semibold", 10F);
             this.btnToday.ForeColor = System.Drawing.Color.White;
+            this.btnToday.Location = new System.Drawing.Point(420, 10);
             this.btnToday.Margin = new System.Windows.Forms.Padding(0, 10, 0, 0);
             this.btnToday.Name = "btnToday";
             this.btnToday.Size = new System.Drawing.Size(110, 36);
@@ -128,7 +139,8 @@
             // 
             this.lblHeader.Dock = System.Windows.Forms.DockStyle.Left;
             this.lblHeader.Font = new System.Drawing.Font("Segoe UI Semibold", 15F);
-            this.lblHeader.ForeColor = System.Drawing.Color.FromArgb(30, 32, 40);
+            this.lblHeader.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
+            this.lblHeader.Location = new System.Drawing.Point(0, 0);
             this.lblHeader.Name = "lblHeader";
             this.lblHeader.Size = new System.Drawing.Size(200, 56);
             this.lblHeader.TabIndex = 1;
@@ -144,18 +156,18 @@
             // ScheduleControl
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
-            this.BackColor = System.Drawing.Color.FromArgb(244, 245, 250);
+            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(244)))), ((int)(((byte)(245)))), ((int)(((byte)(250)))));
             this.Controls.Add(this.pnlCard);
-            this.Dock = System.Windows.Forms.DockStyle.Fill;
             this.Name = "ScheduleControl";
             this.Padding = new System.Windows.Forms.Padding(20);
-            this.Size = new System.Drawing.Size(1096, 600);
+            this.Size = new System.Drawing.Size(1933, 1195);
             this.Load += new System.EventHandler(this.ScheduleControl_Load);
             this.pnlCard.ResumeLayout(false);
             this.pnlBar.ResumeLayout(false);
             this.pnlBar.PerformLayout();
             this.flowNav.ResumeLayout(false);
             this.ResumeLayout(false);
+
         }
 
         #endregion
