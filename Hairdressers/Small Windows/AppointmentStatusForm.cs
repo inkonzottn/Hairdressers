@@ -1,7 +1,6 @@
 ﻿using MaterialSkin.Controls;
 using System;
 using System.Data.SqlClient;
-using System.Drawing;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 

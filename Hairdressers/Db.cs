@@ -1,6 +1,4 @@
 ﻿using System.Configuration;
-using System.Configuration;
-
 namespace Hairdressers
 {
     public static class Db

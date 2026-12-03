@@ -1,5 +1,4 @@
-﻿using Hairdressers;
-using MaterialSkin.Controls;
+﻿using MaterialSkin.Controls;
 using System;
 using System.Data.SqlClient;
 using System.Drawing;
