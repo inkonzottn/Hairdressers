@@ -204,57 +204,57 @@ Hairdressers — проєкт, присвячений автоматизації
 
 <p align="center">
   <strong>Форми входу</strong><br>
-  <img src="docs/images/login.png" alt="Форми входу" width="340">
+  <img src="docs/images/login.png" alt="Форми входу" width="700">
 </p>
 
 <p align="center">
   <strong>Форма адміністратора «Розклад»</strong><br>
-  <img src="docs/images/admin-schedule.png" alt="Форма адміністратора «Розклад»" width="340">
+  <img src="docs/images/admin-schedule.png" alt="Форма адміністратора «Розклад»" width="700">
 </p>
 
 <p align="center">
   <strong>Форма адміністратора «Майстри»</strong><br>
-  <img src="docs/images/admin-masters.png" alt="Форма адміністратора «Майстри»" width="340">
+  <img src="docs/images/admin-masters.png" alt="Форма адміністратора «Майстри»" width="700">
 </p>
 
 <p align="center">
   <strong>Форма адміністратора «Клієнти»</strong><br>
-  <img src="docs/images/admin-clients.png" alt="Форма адміністратора «Клієнти»" width="340">
+  <img src="docs/images/admin-clients.png" alt="Форма адміністратора «Клієнти»" width="700">
 </p>
 
 <p align="center">
   <strong>Форма адміністратора «Послуги»</strong><br>
-  <img src="docs/images/admin-services.png" alt="Форма адміністратора «Послуги»" width="340">
+  <img src="docs/images/admin-services.png" alt="Форма адміністратора «Послуги»" width="700">
 </p>
 
 <p align="center">
   <strong>Форма майстра «Розклад»</strong><br>
-  <img src="docs/images/master-schedule.png" alt="Форма майстра «Розклад»" width="340">
+  <img src="docs/images/master-schedule.png" alt="Форма майстра «Розклад»" width="700">
 </p>
 
 <p align="center">
   <strong>Форма майстра «Статистика»</strong><br>
-  <img src="docs/images/master-statistics.png" alt="Форма майстра «Статистика»" width="340">
+  <img src="docs/images/master-statistics.png" alt="Форма майстра «Статистика»" width="700">
 </p>
 
 <p align="center">
   <strong>Форма клієнта «Головна»</strong><br>
-  <img src="docs/images/client-main.png" alt="Форма клієнта «Головна»" width="340">
+  <img src="docs/images/client-main.png" alt="Форма клієнта «Головна»" width="700">
 </p>
 
 <p align="center">
   <strong>Форма клієнта «Мої записи»</strong><br>
-  <img src="docs/images/client-appointments.png" alt="Форма клієнта «Мої записи»" width="340">
+  <img src="docs/images/client-appointments.png" alt="Форма клієнта «Мої записи»" width="700">
 </p>
 
 <p align="center">
   <strong>Форма клієнта «Мій профіль»</strong><br>
-  <img src="docs/images/client-profile.png" alt="Форма клієнта «Мій профіль»" width="340">
+  <img src="docs/images/client-profile.png" alt="Форма клієнта «Мій профіль»" width="400">
 </p>
 
 <p align="center">
   <strong>Форма клієнта «Запис»</strong><br>
-  <img src="docs/images/client-appointment.png" alt="Форма клієнта «Запис»" width="340">
+  <img src="docs/images/client-appointment.png" alt="Форма клієнта «Запис»" width="400">
 </p>
 
 </details>
